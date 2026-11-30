@@ -63,7 +63,7 @@ h1,h2,h3{font-family:"Playfair Display",serif;font-weight:600;color:#fff}
 .fpanel.lg button:hover{background:rgba(255,255,255,.1);color:#fff}
 
 .page{display:none;padding:110px 0 80px}
-body[data-p="home"] #home,body[data-p="pelo-corto"] #pelo-corto,body[data-p="pelo-duro"] #pelo-duro,body[data-p="allevamenti"] #allevamenti,body[data-p="calendario"] #calendario,body[data-p="standard-lavoro"] #standard-lavoro{display:block}
+body[data-p="home"] #home,body[data-p="pelo-corto"] #pelo-corto,body[data-p="pelo-duro"] #pelo-duro,body[data-p="allevamenti"] #allevamenti,body[data-p="calendario"] #calendario,body[data-p="standard-lavoro"] #standard-lavoro,body[data-p="quiz"] #quiz{display:block}
 .wrap{width:min(1120px,92%);margin:auto}
 .hero{text-align:center;padding:60px 0 40px}
 .hero h1{font-size:clamp(52px,9vw,112px);line-height:1;letter-spacing:-2px;margin:16px 0 22px}
@@ -171,6 +171,28 @@ details ul{padding-left:18px}details li{margin-bottom:4px}
 .all-card a{text-decoration:underline}
 .vuoto{font-size:12.5px;color:var(--tx2)}
 
+/* ===== quiz ===== */
+.q-box{padding:36px;max-width:760px;margin:0 auto}
+.q-prog{height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin:14px 0 24px}
+.q-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-l),var(--gold));transition:width .4s}
+.q-num{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-l);font-weight:600}
+.q-q{font-size:26px;margin:8px 0 22px;line-height:1.25}
+.q-opt{display:block;width:100%;text-align:left;padding:15px 20px;margin-bottom:10px;border-radius:16px;font:inherit;font-size:14px;color:var(--tx);background:var(--glass);border:1px solid var(--glass-b);cursor:pointer;transition:.25s}
+.q-opt:hover,.q-opt.on{background:rgba(217,180,106,.2);border-color:rgba(217,180,106,.55);color:#fff}
+.q-link{background:none;border:0;color:var(--tx2);font:inherit;font-size:12px;cursor:pointer;text-decoration:underline;margin-top:8px}
+.q-link:hover{color:#fff}
+.q-res{text-align:center}
+.q-res h2{font-size:clamp(40px,7vw,64px);margin:10px 0 14px}
+.q-res p{font-size:14px;max-width:560px;margin:0 auto 14px}
+.q-bars{max-width:420px;margin:22px auto}
+.q-bar{display:flex;align-items:center;gap:12px;font-size:12px;margin-bottom:10px;text-align:left}
+.q-bar span{width:90px;flex:none}
+.q-bar b{width:44px;text-align:right;color:#fff}
+.q-bar div{flex:1;height:8px;border-radius:8px;background:rgba(255,255,255,.12);overflow:hidden}
+.q-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-l),var(--gold))}
+.q-note{font-size:11px!important;color:var(--tx2)}
+.q-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
 @media(max-width:860px){
 .navbar{border-radius:26px}
 .nav-menu{display:none;position:absolute;left:0;right:0;top:62px;padding:12px;flex-direction:column;border-radius:22px;background:rgba(30,18,12,.85);backdrop-filter:blur(22px)}
@@ -179,6 +201,7 @@ details ul{padding-left:18px}details li{margin-bottom:4px}
 .fpanel{position:static;width:auto;margin-top:10px;box-shadow:none}
 .razze,.scopri,.testata,.grid2,.acc,.fin,.cal-grid,.all-grid{grid-template-columns:1fr}
 .testata .txt{padding:32px}.card{min-height:470px;padding:20px}
+.q-box{padding:24px 20px}.q-q{font-size:22px}
 }
 </style>
 </head>
@@ -196,6 +219,7 @@ details ul{padding-left:18px}details li{margin-bottom:4px}
 <li><a href="?pagina=allevamenti" data-l="allevamenti">Allevamenti ENCI</a></li>
 <li><a href="?pagina=calendario" data-l="calendario">Calendario esposizioni 2027</a></li>
 <li><a href="?pagina=standard-lavoro" data-l="standard-lavoro">Standard di lavoro</a></li>
+<li><a href="?pagina=quiz" data-l="quiz">Quiz: quale razza?</a></li>
 <li class="sep" aria-hidden="true"></li>
 <li class="fonti">
 <button type="button" id="fb" aria-expanded="false" aria-controls="fp">Fonti</button>
@@ -438,6 +462,9 @@ Si avvisa che, in occasione di manifestazioni autorizzate dall’A.M.V.C.I., i p
 </div>
 </div>
 </section>
+
+<!-- QUIZ -->
+<section class="page alle" id="quiz"><div class="wrap" id="quizBox"></div></section>
 </main>
 
 <script>
@@ -585,11 +612,12 @@ function costruisci(id){
 costruisci("pelo-corto");costruisci("pelo-duro");
 
 /* ========== NAVIGAZIONE ?pagina= ========== */
-const ok=["pelo-corto","pelo-duro","allevamenti","calendario","standard-lavoro"];
+const ok=["pelo-corto","pelo-duro","allevamenti","calendario","standard-lavoro","quiz"];
 const p=new URLSearchParams(location.search).get("pagina");
 const cur=ok.includes(p)?p:"home";
 document.body.dataset.p=cur;
-document.title=(cur==="home"?"Spirito Magiaro":(RAZZE[cur]?RAZZE[cur].titolo:(cur==="standard-lavoro"?"Standard di lavoro":cur==="calendario"?"Calendario esposizioni 2027":"Allevamenti ENCI"))+" | Spirito Magiaro");
+const TIT={"standard-lavoro":"Standard di lavoro",calendario:"Calendario esposizioni 2027",allevamenti:"Allevamenti ENCI",quiz:"Quiz: quale razza?"};
+document.title=(cur==="home"?"Spirito Magiaro":(RAZZE[cur]?RAZZE[cur].titolo:TIT[cur])+" | Spirito Magiaro");
 document.querySelector('[data-l="'+cur+'"]').classList.add("on");
 
 /* sfondo sfocato per l'effetto glass */
@@ -669,7 +697,9 @@ function renderAll(){
 /* ========== TRADUZIONE IT / EN / HU ========== */
 /* chiave = testo italiano esatto; valore = [inglese, ungherese] */
 const T={
-"Home":["Home","Kezdőlap"],"Pelo corto":["Short-haired","Rövidszőrű"],"Pelo duro":["Wire-haired","Drótszőrű"],
+"Home":["Home","Kezdőlap"],
+"Quiz: quale razza?":["Quiz: which variety?","Kvíz: melyik fajta?"],
+"Pelo corto":["Short-haired","Rövidszőrű"],"Pelo duro":["Wire-haired","Drótszőrű"],
 "Pelo Corto":["Short-haired","Rövidszőrű"],"Pelo Duro":["Wire-haired","Drótszőrű"],
 "Allevamenti ENCI":["ENCI kennels","ENCI tenyészetek"],"Calendario esposizioni 2027":["2027 show calendar","2027-es kiállítási naptár"],
 "Standard di lavoro":["Working standard","Munkastandard"],"Fonti":["Sources","Források"],
@@ -748,6 +778,7 @@ if(!["it","en","hu"].includes(lang))lang="it";
 const orig=new WeakMap(),baseTitle=document.title;
 
 function applyLang(){
+ if(typeof renderQuiz==="function")renderQuiz();
  const i=lang==="en"?0:1;
  document.documentElement.lang=lang;
  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
@@ -774,6 +805,84 @@ lp.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{
  try{localStorage.setItem("lang",lang)}catch(e){}
  applyLang();
 });
+
+/* ========== QUIZ: QUALE RAZZA? ========== */
+/* ogni opzione: [testo [it,en,hu], punti pelo corto, punti pelo duro] */
+const QZ=[
+{q:["Dove cacceresti (o lavoreresti) più spesso con il cane?","Where would you most often hunt (or work) with your dog?","Hol vadásznál (dolgoznál) leggyakrabban a kutyával?"],o:[
+ [["Pianura aperta e campi coltivati","Open plains and farmland","Nyílt síkság és szántók"],2,0],
+ [["Bosco e collina","Woodland and hills","Erdő és dombvidék"],1,1],
+ [["Zone umide, canneti e acqua fredda","Wetlands, reedbeds and cold water","Vizes élőhelyek, nádasok és hideg víz"],0,2],
+ [["Non caccio: prove di lavoro, sport o passeggiate","I don't hunt: working tests, sport or walks","Nem vadászom: munkavizsgák, sport vagy séták"],1,1]]},
+{q:["Com'è il clima dove vivi e lavori col cane?","What is the climate where you live and work with your dog?","Milyen az éghajlat ott, ahol élsz és a kutyával dolgozol?"],o:[
+ [["Mite, inverni brevi","Mild, short winters","Enyhe, rövid telek"],2,0],
+ [["Variabile, con stagioni ben distinte","Variable, with distinct seasons","Változékony, jól elkülönülő évszakokkal"],1,1],
+ [["Freddo e umido, inverni rigidi","Cold and damp, harsh winters","Hideg és nedves, kemény telek"],0,2]]},
+{q:["Quanto tempo vuoi dedicare alla cura del mantello?","How much time do you want to spend on coat care?","Mennyi időt szánnál a szőrzet ápolására?"],o:[
+ [["Poca: una spazzolata ogni tanto","Little: an occasional brushing","Keveset: alkalmi kefélés"],2,0],
+ [["Un po': non mi pesa curare il pelo","Some: I don't mind grooming","Egy keveset: nem zavar az ápolás"],1,1],
+ [["Molta: mi piace il pelo rustico e curato","A lot: I like a rustic, well-kept coat","Sokat: szeretem a rusztikus, ápolt bundát"],0,2]]},
+{q:["Com'è la vita quotidiana del cane con te?","What will your dog's daily life with you look like?","Milyen lesz a kutya mindennapi élete melletted?"],o:[
+ [["Soprattutto in casa con la famiglia, anche in appartamento","Mostly indoors with the family, even in an apartment","Főleg otthon a családdal, akár lakásban is"],2,0],
+ [["Mista: casa e giardino","Mixed: house and garden","Vegyes: ház és kert"],1,1],
+ [["Molto tempo all'aperto, in campagna","A lot of time outdoors, in the countryside","Sok időt tölt a szabadban, vidéken"],0,2]]},
+{q:["Cosa ti attira di più?","What appeals to you most?","Mi vonz leginkább?"],o:[
+ [["L'eleganza e la linea slanciata","Elegance and a sleek line","Az elegancia és a karcsú vonalak"],2,0],
+ [["L'aspetto rustico e robusto","A rustic, sturdy look","A rusztikus, robusztus megjelenés"],0,2],
+ [["Una razza più diffusa e facile da trovare","A more widespread, easier-to-find breed","Elterjedtebb, könnyebben megtalálható fajta"],2,0],
+ [["Una varietà più rara, anche se serve più ricerca","A rarer variety, even if it takes more searching","Ritkább változat, még ha több keresgélést igényel is"],0,2]]}
+];
+const QU={
+ eye:["Magyar Vizsla · Quiz","Magyar Vizsla · Quiz","Magyar Vizsla · Kvíz"],
+ h1:["Quale bracco fa per te?","Which Vizsla is right for you?","Melyik vizsla való neked?"],
+ lead:["Cinque domande su stile di vita e attività venatoria: scopri quale varietà ti rappresenta di più.","Five questions about lifestyle and hunting: find out which variety suits you best.","Öt kérdés az életmódodról és a vadászatról: tudd meg, melyik változat illik hozzád."],
+ dom:["Domanda","Question","Kérdés"],di:["di","of","/"],
+ back:["← Indietro","← Back","← Vissza"],again:["Ricomincia il quiz","Restart the quiz","Kvíz újrakezdése"],
+ res:["Il tuo risultato","Your result","Az eredményed"],
+ corto:["Pelo corto","Short-haired","Rövidszőrű"],duro:["Pelo duro","Wire-haired","Drótszőrű"],tie:["Pelo corto e pelo duro","Short- and wire-haired","Rövid- és drótszőrű"],
+ tcorto:["Elegante, asciutto e di costituzione leggera, con un mantello che richiede poca manutenzione. È la varietà più diffusa, quindi più facile da trovare.","Elegant, dry and lightly built, with a low-maintenance coat. It is the more widespread variety, so easier to find.","Elegáns, száraz, könnyű alkatú, kevés ápolást igénylő szőrzettel. Ez az elterjedtebb változat, így könnyebb találni."],
+ tduro:["Più robusto, con mantello «fil di ferro» e sottopelo denso, adatto a freddo, umidità e acqua. È una varietà più rara: serve più ricerca.","Sturdier, with a wire coat and dense undercoat suited to cold, damp and water. It is a rarer variety, so it takes more searching.","Erősebb alkatú, drótszőrű bundával és sűrű aljszőrzettel, ami jól bírja a hideget, a nedvességet és a vizet. Ritkább változat, több keresgélést igényel."],
+ ttie:["Le tue risposte stanno nel mezzo: entrambe le varietà condividono carattere e attitudini. Scegli in base all'aspetto e alla disponibilità di cuccioli.","Your answers sit in the middle: both varieties share temperament and abilities. Choose by look and puppy availability.","A válaszaid középen állnak: mindkét változat jellemében és képességeiben megegyezik. Válassz a megjelenés és az alomkínálat alapján."],
+ note:["Il quiz è indicativo: carattere e attitudini sono gli stessi nelle due varietà. Prima di scegliere, parla con gli allevatori e con il Club.","This quiz is only a guide: temperament and abilities are the same in both varieties. Before choosing, talk to breeders and the Club.","A kvíz csak tájékoztató jellegű: a jellem és a képességek mindkét változatban azonosak. Választás előtt beszélj tenyésztőkkel és a klubbal."],
+ vedi:["Scopri la razza →","Discover the variety →","Ismerd meg a fajtát →"]
+};
+let qs={i:0,sc:[0,0],a:[]};
+function qpick(n){
+ const o=QZ[qs.i].o[n];
+ qs.a.push(n);qs.sc[0]+=o[1];qs.sc[1]+=o[2];qs.i++;
+ renderQuiz();window.scrollTo({top:0,behavior:"smooth"});
+}
+function qback(){
+ if(!qs.i)return;
+ const n=qs.a.pop();qs.i--;
+ const o=QZ[qs.i].o[n];
+ qs.sc[0]-=o[1];qs.sc[1]-=o[2];
+ renderQuiz();
+}
+function qreset(){qs={i:0,sc:[0,0],a:[]};renderQuiz();window.scrollTo({top:0,behavior:"smooth"})}
+function renderQuiz(){
+ const box=document.getElementById("quizBox");
+ if(!box)return;
+ const li=lang==="it"?0:lang==="en"?1:2;
+ const head=`<div class="eyebrow">${QU.eye[li]}</div><h1>${QU.h1[li]}</h1><p class="lead">${QU.lead[li]}</p>`;
+ if(qs.i<QZ.length){
+  const Q=QZ[qs.i];
+  box.innerHTML=head+`<div class="q-box glass"><div class="q-num">${QU.dom[li]} ${qs.i+1} ${QU.di[li]} ${QZ.length}</div><div class="q-prog"><i style="width:${qs.i/QZ.length*100}%"></i></div><h2 class="q-q">${Q.q[li]}</h2>`+
+   Q.o.map((o,n)=>`<button type="button" class="q-opt" data-n="${n}">${o[0][li]}</button>`).join("")+
+   (qs.i?`<button type="button" class="q-link" id="qBack">${QU.back[li]}</button>`:"")+`</div>`;
+  box.querySelectorAll(".q-opt").forEach(b=>b.onclick=()=>qpick(+b.dataset.n));
+  const qb=document.getElementById("qBack");if(qb)qb.onclick=qback;
+ }else{
+  const tot=qs.sc[0]+qs.sc[1]||1;
+  const pc=Math.round(qs.sc[0]/tot*100),pd=100-pc;
+  const win=qs.sc[0]===qs.sc[1]?"tie":qs.sc[0]>qs.sc[1]?"corto":"duro";
+  box.innerHTML=head+`<div class="q-box glass q-res"><div class="q-num">${QU.res[li]}</div><h2>${QU[win][li]}</h2><p>${QU["t"+win][li]}</p>
+   <div class="q-bars"><div class="q-bar"><span>${QU.corto[li]}</span><div><i style="width:${pc}%"></i></div><b>${pc}%</b></div><div class="q-bar"><span>${QU.duro[li]}</span><div><i style="width:${pd}%"></i></div><b>${pd}%</b></div></div>
+   <div class="q-btns">${win==="tie"?"":`<a class="btn" href="?pagina=pelo-${win}">${QU.vedi[li]}</a>`}<button type="button" class="btn" id="qAgain">${QU.again[li]}</button></div>
+   <p class="q-note" style="margin-top:20px">${QU.note[li]}</p></div>`;
+  document.getElementById("qAgain").onclick=qreset;
+ }
+}
 
 renderAll(); /* disegna gli allevamenti e applica la lingua scelta */
 </script>
