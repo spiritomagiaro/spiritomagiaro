@@ -140,6 +140,9 @@ details ul{padding-left:18px}details li{margin-bottom:4px}
 .cal-place{font-size:12px;color:var(--tx2);margin-bottom:12px}
 .cal-judge{padding-top:10px;border-top:1px solid var(--glass-b);font-size:11px;color:var(--tx2)}
 .cal-judge strong{color:#fff;font-weight:600}
+.cal-iscrizione{margin-top:24px;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.cal-iscrizione p{font-size:13.5px;color:var(--tx);max-width:640px;margin:0}
+.cal-iscrizione .btn{margin-top:0}
 .cal-note{margin-top:24px;padding:22px 24px;font-size:12px;color:var(--tx2)}
 .cal-note p+p{margin-top:12px}
 .cal-note strong{color:var(--gold-l)}
@@ -169,6 +172,7 @@ details ul{padding-left:18px}details li{margin-bottom:4px}
 .all-card p{font-size:12.5px;margin-bottom:4px}
 .all-card .m{color:var(--tx2)}
 .all-card a{text-decoration:underline}
+.all-card a.btn{text-decoration:none;margin-top:14px;padding:10px 20px;font-size:11px}
 .vuoto{font-size:12.5px;color:var(--tx2)}
 
 /* ===== quiz ===== */
@@ -427,6 +431,11 @@ details ul{padding-left:18px}details li{margin-bottom:4px}
 </article>
 </div>
 
+<div class="cal-iscrizione glass">
+<p>Vuoi partecipare a un raduno o a una mostra speciale organizzata da ENCI? Iscrivi il tuo cane dal portale ufficiale.</p>
+<a class="btn" href="https://show.enci.it/it-IT" target="_blank" rel="noopener">Iscrivi il tuo cane →</a>
+</div>
+
 <div class="cal-note glass">
 <p><strong>Nota organizzativa</strong><br>
 Per motivi organizzativi dei Gruppi Cinofili organizzatori, il calendario potrebbe subire delle variazioni.</p>
@@ -636,30 +645,30 @@ document.getElementById("mb").onclick=()=>nm.classList.toggle("active");
 const REG=["Abruzzo","Basilicata","Calabria","Campania","Emilia-Romagna","Friuli-Venezia Giulia","Lazio","Liguria","Lombardia","Marche","Molise","Piemonte","Puglia","Sardegna","Sicilia","Toscana","Trentino-Alto Adige","Umbria","Valle d'Aosta","Veneto"];
 
 /* Per aggiungere un allevamento: inserire una riga nella regione giusta.
-   Campi: affisso, proprietario, prov (provincia); facoltativi: indirizzo, localita, tel, email, ultima.
+   Campi: affisso, proprietario, prov (provincia); facoltativi: url (pulsante "Scopri di più"), indirizzo, localita, tel, email, ultima.
    Per una nuova regione basta aggiungere ALLEV.corto["Nome regione"]=[...]; (o ALLEV.duro[...]). */
 const ALLEV={
  corto:{
   "Emilia-Romagna":[
-   {affisso:"Vae Victis",proprietario:"Massimiliano Carlo Silvio Scotti",prov:"Parma"},
+   {affisso:"Vae Victis",proprietario:"Massimiliano Carlo Silvio Scotti",prov:"Parma",url:"https://www.facebook.com/profile.php?id=100058820922142"},
    {affisso:"Di Osteria Nuova",proprietario:"Paolo Chiodini",prov:"Bologna"}
   ],
   "Lombardia":[
-   {affisso:"Della Comuna",proprietario:"Alessandro Veraldi",prov:"Mantova"},
-   {affisso:"Royal Golden Vizsla",proprietario:"Elena Luisa Pelti",prov:"Varese"},
-   {affisso:"Di San Colombano",proprietario:"Emanuele Merli",prov:"Pavia"},
+   {affisso:"Della Comuna",proprietario:"Alessandro Veraldi",prov:"Mantova",url:"https://www.braccoungherese.it/"},
+   {affisso:"Royal Golden Vizsla",proprietario:"Elena Luisa Pelti",prov:"Varese",url:"https://www.facebook.com/p/Royal-Golden-Vizsla-100063593407556/"},
+   {affisso:"Di San Colombano",proprietario:"Emanuele Merli",prov:"Pavia",url:"https://www.facebook.com/allevamentosancolombano/?locale=it_IT"},
    {affisso:"Kten",proprietario:"Christian Callegher",prov:"Como"}
   ],
   "Piemonte":[
-   {affisso:"Favoladisamain",proprietario:"Aldo Vercellotti",prov:"Vercelli"},
-   /* >>> SOSTITUISCI QUESTA RIGA con la tua riga originale di Gelmini Italteam (quella con il logo base64) <<< */
-   {affisso:"Gelmini Italteam",proprietario:"Gualtiero Gelmini",prov:"Torino"}
+   {affisso:"Favoladisamain",proprietario:"Aldo Vercellotti",prov:"Vercelli",url:"https://www.favoladisamain.com/"},
+   /* >>> SOSTITUISCI QUESTA RIGA con la tua riga originale di Gelmini Italteam (quella con il logo base64), aggiungendo url:"https://www.facebook.com/GelminiItalteamvizsla/?locale=it_IT" <<< */
+   {affisso:"Gelmini Italteam",proprietario:"Gualtiero Gelmini",prov:"Torino",url:"https://www.facebook.com/GelminiItalteamvizsla/?locale=it_IT"}
   ],
   "Toscana":[
-   {affisso:"Del Fatalbecco",proprietario:"Alessandro Poggini",prov:"Arezzo"}
+   {affisso:"Del Fatalbecco",proprietario:"Alessandro Poggini",prov:"Arezzo",url:"https://fatalbecco.com/"}
   ],
   "Umbria":[
-   {affisso:"Delle Fonti Chianelle",proprietario:"Cinzia Francescangeli",prov:"Terni"}
+   {affisso:"Delle Fonti Chianelle",proprietario:"Cinzia Francescangeli",prov:"Terni",url:"https://www.facebook.com/allevamentodellefontichianelle?locale=it_IT"}
   ],
   "Veneto":[
    {affisso:"Dei Vizsla",proprietario:"Gabriele Martinello",prov:"Venezia"}
@@ -667,10 +676,10 @@ const ALLEV={
  },
  duro:{
   "Lombardia":[
-   {affisso:"Touchstar",proprietario:"Francesca Scorza - Maurizio Massolo",prov:"Como"}
+   {affisso:"Touchstar",proprietario:"Francesca Scorza - Maurizio Massolo",prov:"Como",url:"https://jackrussell.it/"}
   ],
   "Toscana":[
-   {affisso:"Del Fatalbecco",proprietario:"Alessandro Poggini",prov:"Arezzo"}
+   {affisso:"Del Fatalbecco",proprietario:"Alessandro Poggini",prov:"Arezzo",url:"https://www.fatalbecco.com"}
   ]
  }
 };
@@ -689,7 +698,7 @@ function renderAll(){
   const a=data[r];
   return `<section><h3 class="reg-h">${r}<em>${a.length}</em></h3><div class="all-grid">`+a.map(x=>{
    const ind=[x.indirizzo,x.localita].filter(Boolean).join(", ");
-   return `<article class="all-card glass">${x.img?`<img class="all-logo" src="${x.img}" alt="Logo ${x.affisso}">`:""}<span class="eyebrow">Allevamento</span><h4>${x.affisso}</h4>${x.proprietario?`<p>${x.proprietario}</p>`:""}${x.prov?`<p class="m"><span>Provincia</span>: ${x.prov}</p>`:""}${ind?`<p class="m">${ind}</p>`:""}${x.tel?`<p class="m">Tel. ${x.tel}</p>`:""}${x.email?`<p class="m"><a href="mailto:${x.email}">${x.email}</a></p>`:""}${x.ultima?`<p class="m"><span>Ultima cucciolata</span>: ${x.ultima}</p>`:""}</article>`}).join("")+`</div></section>`;
+   return `<article class="all-card glass">${x.img?`<img class="all-logo" src="${x.img}" alt="Logo ${x.affisso}">`:""}<span class="eyebrow">Allevamento</span><h4>${x.affisso}</h4>${x.proprietario?`<p>${x.proprietario}</p>`:""}${x.prov?`<p class="m"><span>Provincia</span>: ${x.prov}</p>`:""}${ind?`<p class="m">${ind}</p>`:""}${x.tel?`<p class="m">Tel. ${x.tel}</p>`:""}${x.email?`<p class="m"><a href="mailto:${x.email}">${x.email}</a></p>`:""}${x.ultima?`<p class="m"><span>Ultima cucciolata</span>: ${x.ultima}</p>`:""}${x.url?`<a class="btn" href="${x.url}" target="_blank" rel="noopener">Scopri di più →</a>`:""}</article>`}).join("")+`</div></section>`;
  }).join(""):`<p class="vuoto" style="margin-top:30px">Nessun allevamento inserito</p>`;
  applyLang();
 }
@@ -741,6 +750,8 @@ const T={
 "Luogo e data da definire":["Venue and date to be announced","A helyszín és a dátum még nincs meghatározva"],
 "Luglio 2027 · giorno da definire":["July 2027 · day to be announced","2027. július · a nap még nincs meghatározva"],
 "Giudice:":["Judge:","Bíró:"],
+"Vuoi partecipare a un raduno o a una mostra speciale organizzata da ENCI? Iscrivi il tuo cane dal portale ufficiale.":["Would you like to take part in a gathering or specialty show organised by ENCI? Enter your dog through the official portal.","Szeretnél részt venni egy ENCI által szervezett találkozón vagy különkiállításon? Nevezd be a kutyádat a hivatalos portálon."],
+"Iscrivi il tuo cane →":["Enter your dog →","Nevezd be a kutyádat →"],
 "Nota organizzativa":["Organisational note","Szervezési megjegyzés"],
 "Per motivi organizzativi dei Gruppi Cinofili organizzatori, il calendario potrebbe subire delle variazioni.":["For organisational reasons of the host kennel clubs, the calendar may be subject to changes.","A rendező kutyás csoportok szervezési okai miatt a naptár változhat."],
 "Informativa su riprese fotografiche e video":["Notice on photography and video recording","Tájékoztató fényképezésről és videófelvételről"],
