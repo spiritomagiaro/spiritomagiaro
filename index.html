@@ -149,8 +149,12 @@ details ul{padding-left:18px}details li{margin-bottom:4px}
 .work-text p:last-child{margin-bottom:0}
 .work-text .work-emphasis{color:var(--gold-l);font-weight:700;letter-spacing:.35px}
 @media(max-width:860px){.work-text{padding:24px 20px}}
-.work-img{position:relative;margin-top:24px;border-radius:22px;overflow:hidden;height:min(460px,60vw)}
+/* foto standard di lavoro: più compatta su PC, centrata */
+.work-img{position:relative;margin:24px auto 0;width:min(100%,680px);border-radius:22px;overflow:hidden;height:clamp(220px,28vw,340px)}
 .work-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* foto a fondo pagina Pelo corto / Pelo duro */
+.foto-fondo{position:relative;margin:24px auto 0;width:100%;border-radius:22px;overflow:hidden;height:clamp(260px,42vw,480px)}
+.foto-fondo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 
 /* ===== allevamenti per regione ===== */
 .tabs{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
@@ -442,9 +446,11 @@ const C="https://commons.wikimedia.org/wiki/Special:FilePath/";
 const IMG={
  corto:{file:"Hungarian Vizsla.jpg",scheda:"File:Hungarian Vizsla.jpg",nome:"Hungarian Vizsla.jpg"},
  duro:{file:"Drótszőrű magyar vizsla.jpg",scheda:"File:Drótszőrű magyar vizsla.jpg",nome:"Wirehaired Vizsla"},
- lavoro:{file:"Vizsla ráhúz a vadra.jpg",scheda:"File:Vizsla ráhúz a vadra.jpg",nome:"Vizsla ráhúz a vadra.jpg"}
+ lavoro:{file:"Vizsla ráhúz a vadra.jpg",scheda:"File:Vizsla ráhúz a vadra.jpg",nome:"Vizsla ráhúz a vadra.jpg"},
+ corto2:{file:"Wyżeł węgierski.jpg",scheda:"File:Wyżeł węgierski.jpg",nome:"Wyżeł węgierski.jpg"},
+ duro2:{file:"Drótosvizsla vadat áll.jpg",scheda:"File:Drótosvizsla vadat áll.jpg",nome:"Drótosvizsla vadat áll.jpg"}
 };
-const scheda=k=>"https://commons.wikimedia.org/wiki/"+IMG[k].scheda;
+const scheda=k=>"https://commons.wikimedia.org/wiki/"+encodeURI(IMG[k].scheda).replace(/%20/g,"_");
 const src=k=>C+IMG[k].file+"?width=1400";
 
 const LOGHI={
@@ -572,7 +578,8 @@ function costruisci(id){
  <div class="grid2"><article class="box glass"><h2>Storia</h2>${r.storia}<p class="fonte">${r.fonteStoria}</p></article>
  <article class="box glass"><h3>Cronologia</h3><div class="tl">${r.tl.map(t=>`<div><b>${t[0]}</b><span>${t[1]}</span></div>`).join("")}</div></article></div>
  <div class="sthead"><div class="eyebrow">Standard FCI n. ${r.fci}</div><h2>Standard ${r.titolo}</h2><p>Testo dello standard ufficiale pubblicato da ENCI (pubblicazione dello standard originale vigente: 06.04.2000).</p></div>
- <div class="acc">${standard(d).map((s,i)=>`<details class="glass"${i===0?" open":""}><summary>${s[0]}</summary><div class="c">${s[1]}</div></details>`).join("")}</div></div>`;
+ <div class="acc">${standard(d).map((s,i)=>`<details class="glass"${i===0?" open":""}><summary>${s[0]}</summary><div class="c">${s[1]}</div></details>`).join("")}</div>
+ <div class="foto-fondo glass"><img data-img="${r.k}2" alt="Bracco Ungherese a ${r.titolo.toLowerCase()}"><div class="credit">Foto: Wikimedia Commons · <a href="${scheda(r.k+"2")}">scheda e licenza</a></div></div></div>`;
  el.querySelectorAll("[data-img]").forEach(i=>{i.src=src(i.dataset.img);i.onerror=()=>i.remove()});
 }
 costruisci("pelo-corto");costruisci("pelo-duro");
