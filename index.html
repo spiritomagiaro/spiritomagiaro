@@ -38,21 +38,14 @@ h1,h2,h3{font-family:"Playfair Display",serif;font-weight:600;color:#fff}
 .eyebrow{color:var(--gold-l);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:2.5px}
 .navbar{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);width:min(1120px,94%);padding:12px 22px;display:flex;justify-content:space-between;align-items:center;border-radius:100px}
 .brand{font-family:"Playfair Display",serif;font-size:19px;letter-spacing:2px;color:#fff}
-.nav-menu{display:flex;list-style:none;gap:6px}
-.nav-menu a{display:block;padding:8px 16px;border-radius:100px;font-size:12px;font-weight:500;color:var(--tx);transition:.25s}
+.nav-menu{display:flex;list-style:none;gap:4px;align-items:center}
+.nav-menu a{display:block;padding:8px 12px;border-radius:100px;font-size:12px;font-weight:500;color:var(--tx);transition:.25s}
 .nav-menu a:hover{background:rgba(255,255,255,.1);color:#fff}
 .nav-menu a.on{background:rgba(217,180,106,.22);color:var(--gold-l);box-shadow:inset 0 0 0 1px rgba(217,180,106,.45)}
 .menu-button{display:none;background:none;border:0;color:#fff;font-size:24px;cursor:pointer}
 .nav-menu .sep{width:1px;height:22px;background:var(--glass-b);margin:0 8px;align-self:center}
-.fonti{position:relative}
-.fonti button{font:inherit;font-size:12px;font-weight:600;letter-spacing:.5px;padding:8px 18px;border-radius:100px;cursor:pointer;color:var(--gold-l);background:transparent;border:1px solid rgba(217,180,106,.55);transition:.25s}
-.fonti button:hover,.fonti button[aria-expanded="true"]{background:rgba(217,180,106,.2)}
 .fpanel{display:none;position:absolute;right:0;top:calc(100% + 18px);width:340px;padding:18px 20px;border-radius:20px;background:rgba(30,18,12,.92);border:1px solid var(--glass-b);backdrop-filter:blur(22px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .fpanel.open{display:block}
-.fpanel h4{color:var(--gold-l);font-size:10px;text-transform:uppercase;letter-spacing:2px;margin:12px 0 6px}
-.fpanel h4:first-child{margin-top:0}
-.fpanel a{display:block;padding:5px 0;font-size:12px;color:var(--tx)}
-.fpanel a:hover{color:#fff;text-decoration:underline}
 
 /* ===== selettore lingua ===== */
 .lang{position:relative}
@@ -158,6 +151,11 @@ details ul{padding-left:18px}details li{margin-bottom:4px}
 /* foto a fondo pagina Pelo corto / Pelo duro */
 .foto-fondo{position:relative;margin:24px auto 0;width:100%;border-radius:22px;overflow:hidden;height:clamp(260px,42vw,480px)}
 .foto-fondo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* pulsanti PDF standard a fondo pagina */
+.pdf-box{margin-top:24px;padding:30px 32px;text-align:center}
+.pdf-box h3{font-size:26px;margin:8px 0 8px}
+.pdf-box p{font-size:13px;color:var(--tx2);max-width:560px;margin:0 auto}
+.pdf-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:6px}
 
 /* ===== allevamenti per regione ===== */
 .tabs{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 10px}
@@ -197,12 +195,15 @@ details ul{padding-left:18px}details li{margin-bottom:4px}
 .q-note{font-size:11px!important;color:var(--tx2)}
 .q-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 
-@media(max-width:860px){
+/* menu a tendina (le voci sono lunghe: il menu si comprime prima) */
+@media(max-width:1240px){
 .navbar{border-radius:26px}
-.nav-menu{display:none;position:absolute;left:0;right:0;top:62px;padding:12px;flex-direction:column;border-radius:22px;background:rgba(30,18,12,.85);backdrop-filter:blur(22px)}
+.nav-menu{display:none;position:absolute;left:0;right:0;top:62px;padding:12px;flex-direction:column;align-items:stretch;border-radius:22px;background:rgba(30,18,12,.92);backdrop-filter:blur(22px)}
 .nav-menu.active{display:flex}.menu-button{display:block}
 .nav-menu .sep{width:auto;height:1px;margin:8px 0}
 .fpanel{position:static;width:auto;margin-top:10px;box-shadow:none}
+}
+@media(max-width:860px){
 .razze,.scopri,.testata,.grid2,.acc,.fin,.cal-grid,.all-grid{grid-template-columns:1fr}
 .testata .txt{padding:32px}.card{min-height:470px;padding:20px}
 .q-box{padding:24px 20px}.q-q{font-size:22px}
@@ -218,28 +219,13 @@ details ul{padding-left:18px}details li{margin-bottom:4px}
 <nav>
 <ul class="nav-menu" id="nm">
 <li><a href="?" data-l="home">Home</a></li>
-<li><a href="?pagina=pelo-corto" data-l="pelo-corto">Pelo corto</a></li>
-<li><a href="?pagina=pelo-duro" data-l="pelo-duro">Pelo duro</a></li>
+<li><a href="?pagina=pelo-corto" data-l="pelo-corto">Bracco ungherese a pelo corto</a></li>
+<li><a href="?pagina=pelo-duro" data-l="pelo-duro">Bracco ungherese a pelo duro</a></li>
 <li><a href="?pagina=allevamenti" data-l="allevamenti">Allevamenti ENCI</a></li>
 <li><a href="?pagina=calendario" data-l="calendario">Calendario esposizioni 2027</a></li>
 <li><a href="?pagina=standard-lavoro" data-l="standard-lavoro">Standard di lavoro</a></li>
 <li><a href="?pagina=quiz" data-l="quiz">Quiz: quale razza?</a></li>
 <li class="sep" aria-hidden="true"></li>
-<li class="fonti">
-<button type="button" id="fb" aria-expanded="false" aria-controls="fp">Link utili e fonti</button>
-<div class="fpanel" id="fp">
-<h4>Standard e schede ufficiali</h4>
-<a href="https://www.fci.be/Nomenclature/Standards/057g07-en.pdf">FCI · Standard n. 57 (pelo corto)</a>
-<a href="https://www.fci.be/Nomenclature/Standards/239g07-en.pdf">FCI · Standard n. 239 (pelo duro)</a>
-<a href="https://www.enci.it/libro-genealogico/razze/bracco-ungherese-a-pelo-corto">ENCI · Scheda bracco ungherese a pelo corto</a>
-<a href="https://www.enci.it/libro-genealogico/razze/bracco-ungherese-a-pelo-duro">ENCI · Scheda bracco ungherese a pelo duro</a>
-<h4>Magyar Vizsla Club Italiano</h4>
-<a href="https://www.vizslaclub.it/index.php/storia-del-vizsla-a-pelo-corto">A.M.V.C.I. · Storia pelo corto</a>
-<a href="https://www.vizslaclub.it/index.php/storia-del-vizsla-a-pelo-duro">A.M.V.C.I. · Storia pelo duro</a>
-<h4>Immagini (Wikimedia Commons)</h4>
-<span id="fimg"></span>
-</div>
-</li>
 <li class="lang">
 <button type="button" id="lb" aria-expanded="false" aria-controls="lp"><span id="lbt">IT</span></button>
 <div class="fpanel lg" id="lp">
@@ -586,6 +572,7 @@ return [
 /* ========== DATI DELLE DUE PAGINE ========== */
 const RAZZE={
 "pelo-corto":{k:"corto",fci:"57",titolo:"Pelo Corto",nome:"Rövidszörü Magyar Vizsla",
+ pdfIt:"https://www.enci.it/media/2329/57.pdf",pdfEn:"https://www.fci.be/Nomenclature/Standards/057g07-en.pdf",
  intro:"Cane da caccia polivalente di origine ungherese. Lo standard FCI lo colloca nel Gruppo 7, Cani da ferma, Sezione 1, cani da ferma continentali tipo bracco, con prova di lavoro in pianura e acqua.",
  fatti:[["Origine","Ungheria"],["Gruppo / Sezione","Gruppo 7 · Sezione 1"],["Standard FCI","n. 57 · 13.09.2000"],["Altezza al garrese","Maschi 58 – 64 · Femmine 54 – 60 cm"],["Pelo","Corto, fitto, duro"],["Colore","Frumento-dorato"]],
  storia:`<p>Secondo lo standard ENCI/FCI, gli antenati del bracco ungherese arrivarono nel Bacino dei Carpazi con le tribù ungheresi in migrazione. Dal XIV secolo il cane compare nei documenti scritti e pittorici; la sua importanza per la caccia aumentò dopo il XVIII secolo e dalla fine del XIX secolo i bracchi ungheresi parteciparono con successo alle gare per cani da ferma.</p>
@@ -595,6 +582,7 @@ const RAZZE={
  fonteStoria:"Fonti: standard FCI n. 57 (ENCI) e vizslaclub.it. Sul riconoscimento FCI lo standard ENCI indica il 1936, mentre il Club riporta la registrazione FCI nel 1935.",
  tl:[["IX–X secolo","Le tribù magiare arrivano nell’attuale Ungheria (896 d.C. circa), con i loro cani."],["1100 circa","Codex Albensis: la più antica rappresentazione di un antenato del Vizsla."],["XIV secolo","Il cane compare in documenti scritti e pittorici (Chronicon Pictum, 1357–58)."],["1395","La parola «Vizsla» compare nel dizionario Banská Bystrica."],["1526–1686","Occupazione ottomana: perdita di documentazione."],["1731","I Baroni Zay avviano il primo allevamento in senso moderno."],["1917","Ritrovati 14 soggetti per la ricostruzione della razza."],["1920","Associazione degli allevatori e primo libro genealogico."],["1928","Completato il primo standard (modificato 1934, pubblicato 1936)."],["1935–1936","Riconoscimento FCI (1936 per lo standard ENCI; 1935 per il Club)."],["1944","Cinquemila soggetti registrati in Ungheria."],["Dal 1945","Drastico calo post-bellico e ricostruzione della razza."]]},
 "pelo-duro":{k:"duro",fci:"239",titolo:"Pelo Duro",nome:"Drótszőrű Magyar Vizsla",
+ pdfIt:"https://www.enci.it/media/2504/239.pdf",pdfEn:"https://www.fci.be/Nomenclature/Standards/239g07-en.pdf",
  intro:"Varietà nata dall’incrocio, negli anni Trenta del XX secolo, tra il bracco ungherese a pelo corto e il cane da ferma tedesco a pelo duro. Lo standard FCI n. 239 lo definisce «Bracco ungherese a pelo duro».",
  fatti:[["Origine","Ungheria"],["Gruppo / Sezione","Gruppo 7 · Sezione 1"],["Standard FCI","n. 239 · 13.09.2000"],["Altezza al garrese","Maschi 58 – 64 · Femmine 54 – 60 cm"],["Pelo","Tipo «fil di ferro», con sottopelo"],["Colore","Frumento-dorato"]],
  storia:`<p>Lo standard FCI/ENCI indica che il bracco ungherese a pelo duro è il risultato di un incrocio degli anni Trenta del XX secolo tra il vizsla a pelo corto e il cane da ferma tedesco a pelo duro; i tratti caratteristici sono gli stessi del pelo corto.</p>
@@ -615,7 +603,9 @@ function costruisci(id){
  <article class="box glass"><h3>Cronologia</h3><div class="tl">${r.tl.map(t=>`<div><b>${t[0]}</b><span>${t[1]}</span></div>`).join("")}</div></article></div>
  <div class="sthead"><div class="eyebrow">Standard FCI n. ${r.fci}</div><h2>Standard ${r.titolo}</h2><p>Testo dello standard ufficiale pubblicato da ENCI (pubblicazione dello standard originale vigente: 06.04.2000).</p></div>
  <div class="acc">${standard(d).map((s,i)=>`<details class="glass"${i===0?" open":""}><summary>${s[0]}</summary><div class="c">${s[1]}</div></details>`).join("")}</div>
- <div class="foto-fondo glass"><img data-img="${r.k}2" alt="Bracco Ungherese a ${r.titolo.toLowerCase()}"><div class="credit">Foto: Wikimedia Commons · <a href="${scheda(r.k+"2")}">scheda e licenza</a></div></div></div>`;
+ <div class="foto-fondo glass"><img data-img="${r.k}2" alt="Bracco Ungherese a ${r.titolo.toLowerCase()}"><div class="credit">Foto: Wikimedia Commons · <a href="${scheda(r.k+"2")}">scheda e licenza</a></div></div>
+ <div class="pdf-box glass"><div class="eyebrow">Standard FCI n. ${r.fci}</div><h3>Scarica lo standard ufficiale</h3><p>Lo standard completo in formato PDF, nella versione italiana ENCI e in quella inglese FCI.</p>
+ <div class="pdf-btns"><a class="btn" href="${r.pdfIt}" target="_blank" rel="noopener">Standard ENCI · italiano (PDF) →</a><a class="btn" href="${r.pdfEn}" target="_blank" rel="noopener">Standard FCI · inglese (PDF) →</a></div></div></div>`;
  el.querySelectorAll("[data-img]").forEach(i=>{i.src=src(i.dataset.img);i.onerror=()=>i.remove()});
 }
 costruisci("pelo-corto");costruisci("pelo-duro");
@@ -633,11 +623,7 @@ document.querySelector('[data-l="'+cur+'"]').classList.add("on");
 const bk=cur==="pelo-duro"?"duro":"corto";
 const bi=new Image();bi.alt="";bi.onload=()=>document.getElementById("amb").appendChild(bi);bi.src=src(bk);
 
-/* FONTI: pulsante con pannello */
-document.getElementById("fimg").innerHTML=Object.keys(IMG).map(k=>'<a href="'+scheda(k)+'">'+IMG[k].nome+'</a>').join("");
-const fb=document.getElementById("fb"),fp=document.getElementById("fp");
-fb.onclick=e=>{e.stopPropagation();const o=fp.classList.toggle("open");fb.setAttribute("aria-expanded",o)};
-document.addEventListener("click",e=>{if(!fp.contains(e.target)){fp.classList.remove("open");fb.setAttribute("aria-expanded","false")}});
+/* menu mobile */
 const nm=document.getElementById("nm");
 document.getElementById("mb").onclick=()=>nm.classList.toggle("active");
 
@@ -708,18 +694,12 @@ function renderAll(){
 const T={
 "Home":["Home","Kezdőlap"],
 "Quiz: quale razza?":["Quiz: which variety?","Kvíz: melyik fajta?"],
+"Bracco ungherese a pelo corto":["Short-haired Hungarian Vizsla","Rövidszőrű magyar vizsla"],
+"Bracco ungherese a pelo duro":["Wire-haired Hungarian Vizsla","Drótszőrű magyar vizsla"],
 "Pelo corto":["Short-haired","Rövidszőrű"],"Pelo duro":["Wire-haired","Drótszőrű"],
 "Pelo Corto":["Short-haired","Rövidszőrű"],"Pelo Duro":["Wire-haired","Drótszőrű"],
 "Allevamenti ENCI":["ENCI kennels","ENCI tenyészetek"],"Calendario esposizioni 2027":["2027 show calendar","2027-es kiállítási naptár"],
-"Standard di lavoro":["Working standard","Munkastandard"],"Fonti":["Sources","Források"],
-"Standard e schede ufficiali":["Official standards and breed pages","Hivatalos standardok és adatlapok"],
-"Immagini (Wikimedia Commons)":["Images (Wikimedia Commons)","Képek (Wikimedia Commons)"],
-"FCI · Standard n. 57 (pelo corto)":["FCI · Standard no. 57 (short-haired)","FCI · 57. sz. standard (rövidszőrű)"],
-"FCI · Standard n. 239 (pelo duro)":["FCI · Standard no. 239 (wire-haired)","FCI · 239. sz. standard (drótszőrű)"],
-"ENCI · Scheda bracco ungherese a pelo corto":["ENCI · Short-haired Hungarian Vizsla page","ENCI · Rövidszőrű magyar vizsla adatlap"],
-"ENCI · Scheda bracco ungherese a pelo duro":["ENCI · Wire-haired Hungarian Vizsla page","ENCI · Drótszőrű magyar vizsla adatlap"],
-"A.M.V.C.I. · Storia pelo corto":["A.M.V.C.I. · History of the short-haired","A.M.V.C.I. · A rövidszőrű története"],
-"A.M.V.C.I. · Storia pelo duro":["A.M.V.C.I. · History of the wire-haired","A.M.V.C.I. · A drótszőrű története"],
+"Standard di lavoro":["Working standard","Munkastandard"],
 "Ente Nazionale":["Italian","Olasz Kinológiai"],"della Cinofilia Italiana":["Kennel Club","Nemzeti Szövetség"],
 "Magyar Vizsla · Bracco ungherese":["Magyar Vizsla · Hungarian Vizsla","Magyar Vizsla"],
 "Il portale dedicato agli appassionati del bracco ungherese":["The portal for Hungarian Vizsla enthusiasts","A magyar vizsla szerelmeseinek portálja"],
@@ -770,6 +750,10 @@ const T={
 "Testo dello standard ufficiale pubblicato da ENCI (pubblicazione dello standard originale vigente: 06.04.2000).":["Text of the official standard published by ENCI (publication of the current original standard: 06.04.2000).","Az ENCI által közzétett hivatalos standard szövege (az érvényes eredeti standard kiadása: 2000.04.06.)."],
 "Standard Pelo Corto":["Short-haired standard","Rövidszőrű standard"],"Standard Pelo Duro":["Wire-haired standard","Drótszőrű standard"],
 "Standard FCI n. 57":["FCI standard no. 57","FCI 57. sz. standard"],"Standard FCI n. 239":["FCI standard no. 239","FCI 239. sz. standard"],
+"Scarica lo standard ufficiale":["Download the official standard","Töltsd le a hivatalos standardot"],
+"Lo standard completo in formato PDF, nella versione italiana ENCI e in quella inglese FCI.":["The full standard in PDF format, in the Italian ENCI version and the English FCI version.","A teljes standard PDF formátumban, az olasz ENCI és az angol FCI változatban."],
+"Standard ENCI · italiano (PDF) →":["ENCI standard · Italian (PDF) →","ENCI standard · olasz (PDF) →"],
+"Standard FCI · inglese (PDF) →":["FCI standard · English (PDF) →","FCI standard · angol (PDF) →"],
 "Utilizzazione e classificazione":["Use and classification","Felhasználás és besorolás"],"Cenno storico (standard)":["Brief history (standard)","Rövid történet (standard)"],
 "Aspetto generale e proporzioni":["General appearance and proportions","Általános megjelenés és arányok"],"Comportamento e carattere":["Behaviour and temperament","Viselkedés és jellem"],
 "Testa":["Head","Fej"],"Collo e corpo":["Neck and body","Nyak és törzs"],"Coda":["Tail","Farok"],"Arti":["Limbs","Végtagok"],
@@ -808,8 +792,7 @@ function applyLang(){
 
 /* pulsante lingua nel menu */
 const lb=document.getElementById("lb"),lp=document.getElementById("lp");
-lb.onclick=e=>{e.stopPropagation();fp.classList.remove("open");fb.setAttribute("aria-expanded","false");const o=lp.classList.toggle("open");lb.setAttribute("aria-expanded",o)};
-fb.addEventListener("click",()=>{lp.classList.remove("open");lb.setAttribute("aria-expanded","false")});
+lb.onclick=e=>{e.stopPropagation();const o=lp.classList.toggle("open");lb.setAttribute("aria-expanded",o)};
 document.addEventListener("click",()=>{lp.classList.remove("open");lb.setAttribute("aria-expanded","false")});
 lp.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{
  lang=b.dataset.lang;
