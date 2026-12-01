@@ -57,13 +57,6 @@ h1,h2,h3{font-family:"Playfair Display",serif;font-weight:600;color:#fff}
 .fpanel.sub a{display:block;padding:10px 14px;border-radius:12px;font-size:12px;color:var(--tx)}
 .fpanel.sub a:hover{background:rgba(255,255,255,.1);color:#fff}
 
-/* ===== selettore lingua ===== */
-.lang{position:relative}
-.lang>button{font:inherit;font-size:12px;font-weight:600;letter-spacing:.5px;padding:8px 18px;border-radius:100px;cursor:pointer;color:var(--gold-l);background:transparent;border:1px solid rgba(217,180,106,.55);transition:.25s}
-.lang>button:hover,.lang>button[aria-expanded="true"]{background:rgba(217,180,106,.2)}
-.fpanel.lg{width:170px;padding:10px}
-.fpanel.lg button{display:block;width:100%;text-align:left;padding:8px 12px;border:0;background:none;color:var(--tx);font:inherit;font-size:12px;border-radius:10px;cursor:pointer}
-.fpanel.lg button:hover{background:rgba(255,255,255,.1);color:#fff}
 
 .page{display:none;padding:110px 0 80px}
 body[data-p="home"] #home,body[data-p="pelo-corto"] #pelo-corto,body[data-p="pelo-duro"] #pelo-duro,body[data-p="allevamenti"] #allevamenti,body[data-p="calendario"] #calendario,body[data-p="top-dog"] #top-dog,body[data-p="standard-lavoro"] #standard-lavoro,body[data-p="quiz"] #quiz{display:block}
@@ -96,7 +89,7 @@ body[data-p="home"] #home,body[data-p="pelo-corto"] #pelo-corto,body[data-p="pel
 .link-card .btn{margin-top:22px}
 .testata{display:grid;grid-template-columns:1.05fr .95fr;overflow:hidden;min-height:440px}
 .testata .txt{padding:52px}
-.testata h1{font-size:clamp(44px,6vw,76px);line-height:1.04;margin:12px 0 16px}
+.testata h1{font-size:clamp(32px,3.5vw,48px);line-height:1.04;margin:12px 0 16px}
 .testata .sub{font-size:14px}
 .testata .img{position:relative;min-height:320px}
 .testata .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -128,7 +121,7 @@ details[open]{background:rgba(255,255,255,.1)}
 details .c{padding:0 22px 22px;font-size:12.5px;line-height:1.8}
 details p{margin-bottom:9px}details strong{color:var(--gold-l);font-weight:600}
 details ul{padding-left:18px}details li{margin-bottom:4px}
-.alle h1{font-size:clamp(42px,6vw,76px);margin:12px 0 14px}
+.alle h1{font-size:clamp(30px,3.2vw,46px);margin:12px 0 14px}
 .alle .lead{max-width:640px;font-size:14px;margin-bottom:34px}
 .pan{padding:38px}.pan h2{font-size:30px;margin:10px 0 12px}.pan p{font-size:13px}
 .cal-intro{max-width:760px;margin:10px 0 30px;font-size:14px;color:var(--tx)}
@@ -153,7 +146,7 @@ details ul{padding-left:18px}details li{margin-bottom:4px}
 /* ===== Top Dog ENCI: archivio podi ===== */
 .td-hero{display:grid;grid-template-columns:auto 1fr;gap:38px;align-items:center;padding:34px 44px}
 .td-hero img{width:170px;height:auto;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
-.td-hero h1{margin:10px 0 12px}
+.td-hero h1{font-size:clamp(30px,3.2vw,46px);margin:10px 0 12px}
 .td-hero .lead{margin-bottom:0}
 .td-year{font-size:clamp(34px,5vw,52px);margin:48px 0 16px;display:flex;align-items:baseline;gap:16px}
 .td-year::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(217,180,106,.5),transparent)}
@@ -203,7 +196,7 @@ details ul{padding-left:18px}details li{margin-bottom:4px}
 .vuoto{font-size:12.5px;color:var(--tx2)}
 
 /* ===== quiz ===== */
-.q-box{padding:36px;max-width:760px;margin:0 auto}
+.q-box{padding:36px;max-width:760px;margin:0 auto}\n#quizBox>h1{font-size:clamp(30px,3.2vw,46px);line-height:1.15;margin:12px 0}
 .q-prog{height:6px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden;margin:14px 0 24px}
 .q-prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold-l),var(--gold));transition:width .4s}
 .q-num{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-l);font-weight:600}
@@ -263,16 +256,7 @@ details ul{padding-left:18px}details li{margin-bottom:4px}
 </div>
 </li>
 <li><a href="?pagina=standard-lavoro" data-l="standard-lavoro">Standard di lavoro</a></li>
-<li><a href="?pagina=quiz" data-l="quiz">Quiz: quale razza?</a></li>
-<li class="sep" aria-hidden="true"></li>
-<li class="lang">
-<button type="button" id="lb" aria-expanded="false" aria-controls="lp"><span id="lbt">IT</span></button>
-<div class="fpanel lg" id="lp">
-<button type="button" data-lang="it">Italiano</button>
-<button type="button" data-lang="en">English</button>
-<button type="button" data-lang="hu">Magyar</button>
-</div>
-</li>
+<li><a href="?pagina=quiz" data-l="quiz">Quale bracco ungherese fa per te?</a></li>
 </ul>
 </nav>
 </header>
@@ -378,6 +362,13 @@ details ul{padding-left:18px}details li{margin-bottom:4px}
 <p class="cal-intro">Tutti gli appuntamenti in programma per il 2027: mostre speciali e raduni dedicati al bracco ungherese.</p>
 
 <div class="cal-grid">
+<article class="cal-event glass cal-featured" style="grid-column:1/-1;border-color:rgba(217,180,106,.7);background:linear-gradient(120deg,rgba(217,180,106,.16),rgba(255,255,255,.07))">
+<div class="cal-top"><span class="cal-date">28 maggio 2027</span><span class="cal-type">Evento in evidenza · World Dog Show</span></div>
+<h2 style="font-size:20px">WORLD DOG SHOW 2027</h2>
+<p class="cal-place">Tulln, Austria</p>
+<p class="cal-judge"><strong>Giudice:</strong> Miguel Ángel Martinez (Argentina)</p>
+<a class="btn" href="https://www.wds2027.at/" target="_blank" rel="noopener">Iscriviti →</a>
+</article>
 <article class="cal-event glass">
 <div class="cal-top"><span class="cal-date">09 gennaio 2027</span><span class="cal-type">Mostra speciale</span></div>
 <h2>IDS Expo Internazionale di Sondrio</h2>
@@ -669,7 +660,7 @@ const ok=["pelo-corto","pelo-duro","allevamenti","calendario","top-dog","standar
 const p=new URLSearchParams(location.search).get("pagina");
 const cur=ok.includes(p)?p:"home";
 document.body.dataset.p=cur;
-const TIT={"standard-lavoro":"Standard di lavoro",calendario:"Calendario esposizioni 2027","top-dog":"Top Dog ENCI",allevamenti:"Allevamenti ENCI",quiz:"Quiz: quale razza?"};
+const TIT={"standard-lavoro":"Standard di lavoro",calendario:"Calendario esposizioni 2027","top-dog":"Top Dog ENCI",allevamenti:"Allevamenti ENCI",quiz:"Quale bracco ungherese fa per te?"};
 document.title=(cur==="home"?"Spirito Magiaro":(RAZZE[cur]?RAZZE[cur].titolo:TIT[cur])+" | Spirito Magiaro");
 document.querySelector('[data-l="'+cur+'"]').classList.add("on");
 /* evidenzia la voce ESPOSIZIONI quando si è in una sua sotto-sezione */
@@ -693,9 +684,8 @@ const REG=["Piemonte","Emilia-Romagna","Abruzzo","Basilicata","Calabria","Campan
 const ALLEV={
  corto:{
   "Piemonte":[
-   {affisso:"Favoladisamain",proprietario:"Aldo Vercellotti",prov:"Vercelli",ultima:"2023",url:"https://www.favoladisamain.com/"},
-   /* >>> Se avevi il logo (img:"data:image/...base64...") di Gelmini Italteam, riaggiungilo in questa riga <<< */
-   {affisso:"Gelmini Italteam",proprietario:"Gualtiero Gelmini",prov:"Torino",ultima:"2025",url:"https://www.facebook.com/GelminiItalteamvizsla/?locale=it_IT"}
+   {affisso:"Gelmini Italteam",proprietario:"Gualtiero Gelmini",prov:"Torino",ultima:"2025",url:"https://www.facebook.com/GelminiItalteamvizsla/?locale=it_IT"},
+   {affisso:"Favoladisamain",proprietario:"Aldo Vercellotti",prov:"Vercelli",ultima:"2023",url:"https://www.favoladisamain.com/"}
   ],
   "Emilia-Romagna":[
    {affisso:"Vae Victis",proprietario:"Massimiliano Carlo Silvio Scotti",prov:"Parma",ultima:"2026",url:"https://www.facebook.com/profile.php?id=100058820922142"},
@@ -743,7 +733,6 @@ function renderAll(){
    const ind=[x.indirizzo,x.localita].filter(Boolean).join(", ");
    return `<article class="all-card glass">${x.img?`<img class="all-logo" src="${x.img}" alt="Logo ${x.affisso}">`:""}<span class="eyebrow">Allevamento</span><h4>${x.affisso}</h4>${x.proprietario?`<p>${x.proprietario}</p>`:""}${x.prov?`<p class="m"><span>Provincia</span>: ${x.prov}</p>`:""}${ind?`<p class="m">${ind}</p>`:""}${x.tel?`<p class="m">Tel. ${x.tel}</p>`:""}${x.email?`<p class="m"><a href="mailto:${x.email}">${x.email}</a></p>`:""}${x.ultima?`<p class="m"><span>Ultima cucciolata</span>: ${x.ultima}</p>`:""}${x.url?`<a class="btn" href="${x.url}" target="_blank" rel="noopener">Scopri di più →</a>`:""}</article>`}).join("")+`</div></section>`;
  }).join(""):`<p class="vuoto" style="margin-top:30px">Nessun allevamento inserito</p>`;
- applyLang();
 }
 
 /* ========== TOP DOG ENCI: ARCHIVIO TOP 3 PER ANNO ========== */
@@ -779,172 +768,51 @@ function renderTop(){
   `</div></section>`).join("");
 }
 
-/* ========== TRADUZIONE IT / EN / HU ========== */
-/* chiave = testo italiano esatto; valore = [inglese, ungherese] */
-const T={
-"Home":["Home","Kezdőlap"],
-"Quiz: quale razza?":["Quiz: which variety?","Kvíz: melyik fajta?"],
-"Bracco ungherese a pelo corto":["Short-haired Hungarian Vizsla","Rövidszőrű magyar vizsla"],
-"Bracco ungherese a pelo duro":["Wire-haired Hungarian Vizsla","Drótszőrű magyar vizsla"],
-"Pelo corto":["Short-haired","Rövidszőrű"],"Pelo duro":["Wire-haired","Drótszőrű"],
-"Pelo Corto":["Short-haired","Rövidszőrű"],"Pelo Duro":["Wire-haired","Drótszőrű"],
-"Allevamenti ENCI":["ENCI kennels","ENCI tenyészetek"],"Calendario esposizioni 2027":["2027 show calendar","2027-es kiállítási naptár"],
-"ESPOSIZIONI":["SHOWS","KIÁLLÍTÁSOK"],
-"Top Dog ENCI":["Top Dog ENCI","Top Dog ENCI"],
-"ESPOSIZIONI · ENCI":["SHOWS · ENCI","KIÁLLÍTÁSOK · ENCI"],
-"Archivio dei primi tre classificati del Top Dog ENCI di ogni anno. Ogni scheda rimanda al pedigree del cane su Vizsla Database.":["Archive of the top three placed dogs of the ENCI Top Dog each year. Each card links to the dog's pedigree on Vizsla Database.","Az ENCI Top Dog évenkénti első három helyezettjének archívuma. Minden kártya a kutya pedigréjére mutat a Vizsla Database oldalán."],
-"1° posto":["1st place","1. hely"],"2° posto":["2nd place","2. hely"],"3° posto":["3rd place","3. hely"],
-"Proprietario":["Owner","Tulajdonos"],
-"Pedigree su Vizsla Database →":["Pedigree on Vizsla Database →","Pedigré a Vizsla Database-en →"],
-"Standard di lavoro":["Working standard","Munkastandard"],
-"Ente Nazionale":["Italian","Olasz Kinológiai"],"della Cinofilia Italiana":["Kennel Club","Nemzeti Szövetség"],
-"Magyar Vizsla · Bracco ungherese":["Magyar Vizsla · Hungarian Vizsla","Magyar Vizsla"],
-"Il portale dedicato agli appassionati del bracco ungherese":["The portal for Hungarian Vizsla enthusiasts","A magyar vizsla szerelmeseinek portálja"],
-"Cane da caccia polivalente di media taglia, elegante e distinto, dalla costituzione leggera e asciutta.":["Medium-sized versatile hunting dog, elegant and distinguished, with a light, dry build.","Közepes termetű, sokoldalú vadászkutya, elegáns és előkelő megjelenésű, könnyű, száraz alkatú."],
-"Cane da caccia polivalente, resistente ed efficace, di costituzione più robusta, con mantello tipo «fil di ferro».":["Versatile, hardy and efficient hunting dog with a sturdier build and a wire-type coat.","Sokoldalú, edzett és hatékony vadászkutya, erősebb alkattal és drótszőrű bundával."],
-"Approfondisci →":["Learn more →","Tudj meg többet →"],"Scopri di più →":["Discover more →","Fedezd fel →"],
-"Calendario esposizioni":["Show calendar","Kiállítási naptár"],
-"Mostre speciali e raduni dedicati al bracco ungherese in programma per il 2027, con sedi e giudici.":["Specialty shows and gatherings dedicated to the Hungarian Vizsla scheduled for 2027, with venues and judges.","A magyar vizslának szentelt 2027-es különkiállítások és találkozók, helyszínekkel és bírókkal."],
-"Registro ufficiale":["Official register","Hivatalos nyilvántartás"],
-"Allevamenti riconosciuti ENCI":["ENCI-recognised kennels","ENCI által elismert tenyészetek"],
-"Gli allevatori con affisso del bracco ungherese a pelo corto e a pelo duro, consultabili nel database ENCI.":["Breeders with a kennel prefix for the short-haired and wire-haired Hungarian Vizsla, listed in the ENCI database.","A rövidszőrű és drótszőrű magyar vizsla tenyésznévvel rendelkező tenyésztői az ENCI adatbázisában."],
-"Attitudini venatorie":["Hunting aptitude","Vadászati képességek"],
-"Le qualità richieste al bracco ungherese sul terreno: cerca, ferma, riporto e rapporto con il conduttore.":["The qualities required of the Hungarian Vizsla in the field: quartering, pointing, retrieving and rapport with the handler.","A magyar vizslától terepen elvárt tulajdonságok: keresés, állás, apportírozás és a vezetővel való kapcsolat."],
-"Magyar Vizsla · Attitudini venatorie":["Magyar Vizsla · Hunting aptitude","Magyar Vizsla · Vadászati képességek"],
-"Allevamenti con affisso ENCI":["ENCI kennels with prefix","ENCI tenyésznévvel rendelkező tenyészetek"],
-"Elenco degli allevatori con affisso, diviso per regione. Per i dati sempre aggiornati consulta il registro ufficiale ENCI.":["List of breeders with a kennel prefix, by region. For always up-to-date data see the official ENCI register.","A tenyésznévvel rendelkező tenyésztők régiók szerint. A mindig naprakész adatokért nézd az ENCI hivatalos nyilvántartását."],
-"Bracco ungherese a pelo corto (FCI 57)":["Short-haired Hungarian Vizsla (FCI 57)","Rövidszőrű magyar vizsla (FCI 57)"],
-"Bracco ungherese a pelo duro (FCI 239)":["Wire-haired Hungarian Vizsla (FCI 239)","Drótszőrű magyar vizsla (FCI 239)"],
-"Registro ENCI →":["ENCI register →","ENCI nyilvántartás →"],"Allevamento":["Kennel","Tenyészet"],"Provincia":["Province","Megye"],
-"Nessun allevamento inserito":["No kennel listed yet","Még nincs felvett tenyészet"],"Ultima cucciolata":["Last litter","Utolsó alom"],
-"Lombardia":["Lombardy","Lombardia"],"Piemonte":["Piedmont","Piemont"],"Toscana":["Tuscany","Toszkána"],"Puglia":["Apulia","Apulia"],
-"Sardegna":["Sardinia","Szardínia"],"Sicilia":["Sicily","Szicília"],"Valle d'Aosta":["Aosta Valley","Aosta-völgy"],
-"Calendario mostre speciali e raduni anno 2027":["2027 specialty shows and gatherings calendar","2027-es különkiállítások és találkozók naptára"],
-"A.M.V.C.I. · Appuntamenti cinofili":["A.M.V.C.I. · Dog events","A.M.V.C.I. · Kutyás rendezvények"],
-"Tutti gli appuntamenti in programma per il 2027: mostre speciali e raduni dedicati al bracco ungherese.":["All events scheduled for 2027: specialty shows and gatherings dedicated to the Hungarian Vizsla.","A 2027-re tervezett összes rendezvény: a magyar vizslának szentelt különkiállítások és találkozók."],
-"Mostra speciale":["Specialty show","Különkiállítás"],"Raduno":["Gathering","Találkozó"],"Raduno A.M.V.C.I.":["A.M.V.C.I. Gathering","A.M.V.C.I. találkozó"],
-"Data da definire":["Date to be announced","A dátum még nincs meghatározva"],"Da definire":["To be announced","Még nincs meghatározva"],
-"Luogo e data da definire":["Venue and date to be announced","A helyszín és a dátum még nincs meghatározva"],
-"Luglio 2027 · giorno da definire":["July 2027 · day to be announced","2027. július · a nap még nincs meghatározva"],
-"Giudice:":["Judge:","Bíró:"],
-"Vuoi partecipare a un raduno o a una mostra speciale organizzata da ENCI? Iscrivi il tuo cane dal portale ufficiale.":["Would you like to take part in a gathering or specialty show organised by ENCI? Enter your dog through the official portal.","Szeretnél részt venni egy ENCI által szervezett találkozón vagy különkiállításon? Nevezd be a kutyádat a hivatalos portálon."],
-"Iscrivi il tuo cane →":["Enter your dog →","Nevezd be a kutyádat →"],
-"Nota organizzativa":["Organisational note","Szervezési megjegyzés"],
-"Per motivi organizzativi dei Gruppi Cinofili organizzatori, il calendario potrebbe subire delle variazioni.":["For organisational reasons of the host kennel clubs, the calendar may be subject to changes.","A rendező kutyás csoportok szervezési okai miatt a naptár változhat."],
-"Informativa su riprese fotografiche e video":["Notice on photography and video recording","Tájékoztató fényképezésről és videófelvételről"],
-"Si avvisa che, in occasione di manifestazioni autorizzate dall’A.M.V.C.I., i partecipanti potrebbero essere oggetto di riprese e fotografie. Le immagini potranno essere pubblicate sui canali web del Club, su riviste periodiche e su materiale divulgativo in ambito cinofilo, al fine di promuovere le attività offerte dall’A.M.V.C.I. L’utilizzo dell’immagine è da considerarsi a titolo del tutto gratuito; se ne garantisce l’uso in contesti che non pregiudichino la dignità personale e il decoro dell’interessato.":["Please note that at events authorised by the A.M.V.C.I., participants may be filmed and photographed. The images may be published on the Club’s web channels, in periodicals and in dog-related promotional material, in order to promote the activities offered by the A.M.V.C.I. Use of the image is entirely free of charge; its use is guaranteed in contexts that do not harm personal dignity and decorum.","Felhívjuk a figyelmet, hogy az A.M.V.C.I. által engedélyezett rendezvényeken a résztvevőkről felvételek és fényképek készülhetnek. A felvételek megjelenhetnek a Klub webes csatornáin, időszaki kiadványokban és kutyás ismertetőanyagokban az A.M.V.C.I. tevékenységének népszerűsítése céljából. A kép felhasználása teljesen ingyenes; a felhasználás nem sértheti az érintett méltóságát és tekintélyét."],
-"FCI n. 57 · Bracco Ungherese":["FCI no. 57 · Hungarian Vizsla","FCI 57. sz. · Magyar vizsla"],
-"FCI n. 239 · Bracco Ungherese":["FCI no. 239 · Hungarian Vizsla","FCI 239. sz. · Magyar vizsla"],
-"FCI n. 57":["FCI no. 57","FCI 57. sz."],"FCI n. 239":["FCI no. 239","FCI 239. sz."],
-"Cane da caccia polivalente di origine ungherese. Lo standard FCI lo colloca nel Gruppo 7, Cani da ferma, Sezione 1, cani da ferma continentali tipo bracco, con prova di lavoro in pianura e acqua.":["Versatile hunting dog of Hungarian origin. The FCI standard places it in Group 7, Pointing dogs, Section 1, Continental pointing dogs (Braque type), with working trial (plains and water).","Magyar eredetű, sokoldalú vadászkutya. Az FCI standard a 7. csoportba (vizslák), 1. szekcióba (kontinentális vizslák, braque típus) sorolja, munkavizsgával (síkvidék és víz)."],
-"Varietà nata dall’incrocio, negli anni Trenta del XX secolo, tra il bracco ungherese a pelo corto e il cane da ferma tedesco a pelo duro. Lo standard FCI n. 239 lo definisce «Bracco ungherese a pelo duro».":["Variety created in the 1930s by crossing the short-haired Hungarian Vizsla with the German wire-haired pointer. FCI standard no. 239 calls it “Wire-haired Hungarian Vizsla”.","Az 1930-as években a rövidszőrű magyar vizsla és a német drótszőrű vizsla keresztezéséből született változat. Az FCI 239. sz. standardja „Drótszőrű magyar vizsla” néven említi."],
-"Origine":["Origin","Származás"],"Ungheria":["Hungary","Magyarország"],"Gruppo / Sezione":["Group / Section","Csoport / Szekció"],
-"Gruppo 7 · Sezione 1":["Group 7 · Section 1","7. csoport · 1. szekció"],"Standard FCI":["FCI standard","FCI standard"],
-"Altezza al garrese":["Height at withers","Marmagasság"],"Maschi 58 – 64 · Femmine 54 – 60 cm":["Males 58 – 64 · Females 54 – 60 cm","Kanok 58 – 64 · Szukák 54 – 60 cm"],
-"Pelo":["Coat","Szőrzet"],"Colore":["Colour","Szín"],"Corto, fitto, duro":["Short, dense, hard","Rövid, sűrű, kemény"],
-"Tipo «fil di ferro», con sottopelo":["Wire type, with undercoat","Drótszerű, aljszőrzettel"],"Frumento-dorato":["Golden wheat","Arany-búzasárga"],
-"Storia":["History","Történet"],"Cronologia":["Timeline","Idővonal"],
-"Testo dello standard ufficiale pubblicato da ENCI (pubblicazione dello standard originale vigente: 06.04.2000).":["Text of the official standard published by ENCI (publication of the current original standard: 06.04.2000).","Az ENCI által közzétett hivatalos standard szövege (az érvényes eredeti standard kiadása: 2000.04.06.)."],
-"Standard Pelo Corto":["Short-haired standard","Rövidszőrű standard"],"Standard Pelo Duro":["Wire-haired standard","Drótszőrű standard"],
-"Standard FCI n. 57":["FCI standard no. 57","FCI 57. sz. standard"],"Standard FCI n. 239":["FCI standard no. 239","FCI 239. sz. standard"],
-"Scarica lo standard ufficiale":["Download the official standard","Töltsd le a hivatalos standardot"],
-"Lo standard completo in formato PDF, nella versione italiana ENCI e in quella inglese FCI.":["The full standard in PDF format, in the Italian ENCI version and the English FCI version.","A teljes standard PDF formátumban, az olasz ENCI és az angol FCI változatban."],
-"Standard ENCI · italiano (PDF) →":["ENCI standard · Italian (PDF) →","ENCI standard · olasz (PDF) →"],
-"Standard FCI · inglese (PDF) →":["FCI standard · English (PDF) →","FCI standard · angol (PDF) →"],
-"Utilizzazione e classificazione":["Use and classification","Felhasználás és besorolás"],"Cenno storico (standard)":["Brief history (standard)","Rövid történet (standard)"],
-"Aspetto generale e proporzioni":["General appearance and proportions","Általános megjelenés és arányok"],"Comportamento e carattere":["Behaviour and temperament","Viselkedés és jellem"],
-"Testa":["Head","Fej"],"Collo e corpo":["Neck and body","Nyak és törzs"],"Coda":["Tail","Farok"],"Arti":["Limbs","Végtagok"],
-"Andatura e pelle":["Gait and skin","Mozgás és bőr"],"Mantello e colore":["Coat and colour","Szőrzet és szín"],"Taglia e peso":["Size and weight","Méret és súly"],"Difetti":["Faults","Hibák"]
-};
-const MESI={gennaio:["January","január"],febbraio:["February","február"],marzo:["March","március"],aprile:["April","április"],maggio:["May","május"],giugno:["June","június"],luglio:["July","július"],agosto:["August","augusztus"],settembre:["September","szeptember"],ottobre:["October","október"],novembre:["November","november"],dicembre:["December","december"]};
-function trDate(k,i){
- const m=k.match(/^(\d{1,2}) ([a-z]+) (\d{4})$/);
- if(!m||!MESI[m[2]])return null;
- const d=+m[1];
- return i?m[3]+". "+MESI[m[2]][1]+" "+d+".":MESI[m[2]][0]+" "+d+", "+m[3];
-}
-
-let lang="it";
-try{lang=localStorage.getItem("lang")||"it"}catch(e){}
-if(!["it","en","hu"].includes(lang))lang="it";
-const orig=new WeakMap(),baseTitle=document.title;
-
-function applyLang(){
- if(typeof renderQuiz==="function")renderQuiz();
- const i=lang==="en"?0:1;
- document.documentElement.lang=lang;
- const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
- let n;
- while(n=w.nextNode()){
-  if(!orig.has(n))orig.set(n,n.nodeValue);
-  const o=orig.get(n),k=o.trim();
-  if(lang==="it"||!k){n.nodeValue=o;continue}
-  const v=T[k]?T[k][i]:trDate(k,i);
-  n.nodeValue=v?o.split(k).join(v):o;
- }
- const parts=baseTitle.split(" | "),a=parts[0],b=parts[1];
- document.title=lang==="it"?baseTitle:(T[a]?T[a][i]:a)+(b?" | "+b:"");
- document.getElementById("lbt").textContent=lang.toUpperCase();
-}
-
-/* pulsante lingua nel menu */
-const lb=document.getElementById("lb"),lp=document.getElementById("lp");
-lb.onclick=e=>{e.stopPropagation();const o=lp.classList.toggle("open");lb.setAttribute("aria-expanded",o);ep.classList.remove("open");eb.setAttribute("aria-expanded","false")};
-lp.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{
- lang=b.dataset.lang;
- try{localStorage.setItem("lang",lang)}catch(e){}
- applyLang();
-});
-
 /* menu a tendina ESPOSIZIONI */
 const eb=document.getElementById("eb"),ep=document.getElementById("ep");
-eb.onclick=e=>{e.stopPropagation();const o=ep.classList.toggle("open");eb.setAttribute("aria-expanded",o);lp.classList.remove("open");lb.setAttribute("aria-expanded","false")};
-
-/* chiude i pannelli cliccando altrove */
+eb.onclick=e=>{e.stopPropagation();const o=ep.classList.toggle("open");eb.setAttribute("aria-expanded",o)};
 document.addEventListener("click",()=>{
- lp.classList.remove("open");lb.setAttribute("aria-expanded","false");
  ep.classList.remove("open");eb.setAttribute("aria-expanded","false");
 });
 
 /* ========== QUIZ: QUALE RAZZA? ========== */
-/* ogni opzione: [testo [it,en,hu], punti pelo corto, punti pelo duro] */
+
+/* Domande e risultati del quiz, in italiano. */
 const QZ=[
-{q:["Dove andresti a caccia più spesso con il cane?","Where would you most often hunt with your dog?","Hol vadásznál leggyakrabban a kutyával?"],o:[
- [["Pianura aperta e campi coltivati","Open plains and farmland","Nyílt síkság és szántók"],2,0],
- [["Bosco e collina","Woodland and hills","Erdő és dombvidék"],1,1],
- [["Zone umide, canneti e acqua fredda","Wetlands, reedbeds and cold water","Vizes élőhelyek, nádasok és hideg víz"],0,2],
- [["Non caccio: prove di lavoro, sport o passeggiate","I don't hunt: working tests, sport or walks","Nem vadászom: munkavizsgák, sport vagy séták"],1,1]]},
-{q:["Com'è il clima dove vivi e lavori col cane?","What is the climate where you live and work with your dog?","Milyen az éghajlat ott, ahol élsz és a kutyával dolgozol?"],o:[
- [["Mite, inverni brevi","Mild, short winters","Enyhe, rövid telek"],2,0],
- [["Variabile, con stagioni ben distinte","Variable, with distinct seasons","Változékony, jól elkülönülő évszakokkal"],1,1],
- [["Freddo e umido, inverni rigidi","Cold and damp, harsh winters","Hideg és nedves, kemény telek"],0,2]]},
-{q:["Quanto tempo vuoi dedicare alla cura del mantello?","How much time do you want to spend on coat care?","Mennyi időt szánnál a szőrzet ápolására?"],o:[
- [["Poca: una spazzolata ogni tanto","Little: an occasional brushing","Keveset: alkalmi kefélés"],2,0],
- [["Un po': non mi pesa curare il pelo","Some: I don't mind grooming","Egy keveset: nem zavar az ápolás"],1,1],
- [["Molta: mi piace il pelo rustico e curato","A lot: I like a rustic, well-kept coat","Sokat: szeretem a rusztikus, ápolt bundát"],0,2]]},
-{q:["Com'è la vita quotidiana del cane con te?","What will your dog's daily life with you look like?","Milyen lesz a kutya mindennapi élete melletted?"],o:[
- [["Soprattutto in casa con la famiglia, anche in appartamento","Mostly indoors with the family, even in an apartment","Főleg otthon a családdal, akár lakásban is"],2,0],
- [["Mista: casa e giardino","Mixed: house and garden","Vegyes: ház és kert"],1,1],
- [["Molto tempo all'aperto, in campagna","A lot of time outdoors, in the countryside","Sok időt tölt a szabadban, vidéken"],0,2]]},
-{q:["Cosa ti attira di più?","What appeals to you most?","Mi vonz leginkább?"],o:[
- [["L'eleganza e la linea slanciata","Elegance and a sleek line","Az elegancia és a karcsú vonalak"],2,0],
- [["L'aspetto rustico e robusto","A rustic, sturdy look","A rusztikus, robusztus megjelenés"],0,2],
- [["Una razza più diffusa e facile da trovare","A more widespread, easier-to-find breed","Elterjedtebb, könnyebben megtalálható fajta"],2,0],
- [["Una varietà più rara, anche se serve più ricerca","A rarer variety, even if it takes more searching","Ritkább változat, még ha több keresgélést igényel is"],0,2]]}
+ {q:"Dove andresti a caccia più spesso con il cane?",o:[
+  ["Pianura aperta e campi coltivati",2,0],
+  ["Bosco e collina",1,1],
+  ["Zone umide, canneti e acqua fredda",0,2],
+  ["Non caccio: prove di lavoro, sport o passeggiate",1,1]]},
+ {q:"Com'è il clima dove vivi e lavori col cane?",o:[
+  ["Mite, inverni brevi",2,0],
+  ["Variabile, con stagioni ben distinte",1,1],
+  ["Freddo e umido, inverni rigidi",0,2]]},
+ {q:"Quanto tempo vuoi dedicare alla cura del mantello?",o:[
+  ["Poca: una spazzolata ogni tanto",2,0],
+  ["Un po': non mi pesa curare il pelo",1,1],
+  ["Molta: mi piace il pelo rustico e curato",0,2]]},
+ {q:"Com'è la vita quotidiana del cane con te?",o:[
+  ["Soprattutto in casa con la famiglia, anche in appartamento",2,0],
+  ["Mista: casa e giardino",1,1],
+  ["Molto tempo all'aperto, in campagna",0,2]]},
+ {q:"Cosa ti attira di più?",o:[
+  ["L'eleganza e la linea slanciata",2,0],
+  ["L'aspetto rustico e robusto",0,2],
+  ["Una razza più diffusa e facile da trovare",2,0],
+  ["Una varietà più rara, anche se serve più ricerca",0,2]]}
 ];
 const QU={
- eye:["Magyar Vizsla · Quiz","Magyar Vizsla · Quiz","Magyar Vizsla · Kvíz"],
- h1:["Quale bracco fa per te?","Which Vizsla is right for you?","Melyik vizsla való neked?"],
- lead:["Cinque domande su stile di vita e attività venatoria: scopri quale varietà ti rappresenta di più.","Five questions about lifestyle and hunting: find out which variety suits you best.","Öt kérdés az életmódodról és a vadászatról: tudd meg, melyik változat illik hozzád."],
- dom:["Domanda","Question","Kérdés"],di:["di","of","/"],
- back:["← Indietro","← Back","← Vissza"],again:["Ricomincia il quiz","Restart the quiz","Kvíz újrakezdése"],
- res:["Il tuo risultato","Your result","Az eredményed"],
- corto:["Pelo corto","Short-haired","Rövidszőrű"],duro:["Pelo duro","Wire-haired","Drótszőrű"],tie:["Pelo corto e pelo duro","Short- and wire-haired","Rövid- és drótszőrű"],
- tcorto:["Elegante, asciutto e di costituzione leggera, con un mantello che richiede poca manutenzione. È la varietà più diffusa, quindi più facile da trovare.","Elegant, dry and lightly built, with a low-maintenance coat. It is the more widespread variety, so easier to find.","Elegáns, száraz, könnyű alkatú, kevés ápolást igénylő szőrzettel. Ez az elterjedtebb változat, így könnyebb találni."],
- tduro:["Più robusto, con mantello «fil di ferro» e sottopelo denso, adatto a freddo, umidità e acqua. È una varietà più rara: serve più ricerca.","Sturdier, with a wire coat and dense undercoat suited to cold, damp and water. It is a rarer variety, so it takes more searching.","Erősebb alkatú, drótszőrű bundával és sűrű aljszőrzettel, ami jól bírja a hideget, a nedvességet és a vizet. Ritkább változat, több keresgélést igényel."],
- ttie:["Le tue risposte stanno nel mezzo: entrambe le varietà condividono carattere e attitudini. Scegli in base all'aspetto e alla disponibilità di cuccioli.","Your answers sit in the middle: both varieties share temperament and abilities. Choose by look and puppy availability.","A válaszaid középen állnak: mindkét változat jellemében és képességeiben megegyezik. Válassz a megjelenés és az alomkínálat alapján."],
- note:["Il quiz è indicativo: carattere e attitudini sono gli stessi nelle due varietà. Prima di scegliere, parla con gli allevatori e con il Club.","This quiz is only a guide: temperament and abilities are the same in both varieties. Before choosing, talk to breeders and the Club.","A kvíz csak tájékoztató jellegű: a jellem és a képességek mindkét változatban azonosak. Választás előtt beszélj tenyésztőkkel és a klubbal."],
- vedi:["Scopri la razza →","Discover the variety →","Ismerd meg a fajtát →"]
+ eye:"Magyar Vizsla · Quiz",
+ h1:"Quale bracco ungherese fa per te?",
+ lead:"Cinque domande su stile di vita e attività venatoria: scopri quale varietà ti rappresenta di più.",
+ dom:"Domanda",di:"di",back:"← Indietro",again:"Ricomincia il quiz",
+ res:"Il tuo risultato",corto:"Pelo corto",duro:"Pelo duro",tie:"Pelo corto e pelo duro",
+ tcorto:"Elegante, asciutto e di costituzione leggera, con un mantello che richiede poca manutenzione. È la varietà più diffusa, quindi più facile da trovare.",
+ tduro:"Più robusto, con mantello «fil di ferro» e sottopelo denso, adatto a freddo, umidità e acqua. È una varietà più rara: serve più ricerca.",
+ ttie:"Le tue risposte stanno nel mezzo: entrambe le varietà condividono carattere e attitudini. Scegli in base all'aspetto e alla disponibilità di cuccioli.",
+ note:"Il quiz è indicativo: carattere e attitudini sono gli stessi nelle due varietà. Prima di scegliere, parla con gli allevatori e con il Club.",
+ vedi:"Scopri la razza →"
 };
 let qs={i:0,sc:[0,0],a:[]};
 function qpick(n){
@@ -963,29 +831,29 @@ function qreset(){qs={i:0,sc:[0,0],a:[]};renderQuiz();window.scrollTo({top:0,beh
 function renderQuiz(){
  const box=document.getElementById("quizBox");
  if(!box)return;
- const li=lang==="it"?0:lang==="en"?1:2;
- const head=`<div class="eyebrow">${QU.eye[li]}</div><h1>${QU.h1[li]}</h1><p class="lead">${QU.lead[li]}</p>`;
+ const head=`<div class="eyebrow">${QU.eye}</div><h1>${QU.h1}</h1><p class="lead">${QU.lead}</p>`;
  if(qs.i<QZ.length){
   const Q=QZ[qs.i];
-  box.innerHTML=head+`<div class="q-box glass"><div class="q-num">${QU.dom[li]} ${qs.i+1} ${QU.di[li]} ${QZ.length}</div><div class="q-prog"><i style="width:${qs.i/QZ.length*100}%"></i></div><h2 class="q-q">${Q.q[li]}</h2>`+
-   Q.o.map((o,n)=>`<button type="button" class="q-opt" data-n="${n}">${o[0][li]}</button>`).join("")+
-   (qs.i?`<button type="button" class="q-link" id="qBack">${QU.back[li]}</button>`:"")+`</div>`;
+  box.innerHTML=head+`<div class="q-box glass"><div class="q-num">${QU.dom} ${qs.i+1} ${QU.di} ${QZ.length}</div><div class="q-prog"><i style="width:${qs.i/QZ.length*100}%"></i></div><h2 class="q-q">${Q.q}</h2>`+
+   Q.o.map((o,n)=>`<button type="button" class="q-opt" data-n="${n}">${o[0]}</button>`).join("")+
+   (qs.i?`<button type="button" class="q-link" id="qBack">${QU.back}</button>`:"")+`</div>`;
   box.querySelectorAll(".q-opt").forEach(b=>b.onclick=()=>qpick(+b.dataset.n));
   const qb=document.getElementById("qBack");if(qb)qb.onclick=qback;
  }else{
   const tot=qs.sc[0]+qs.sc[1]||1;
   const pc=Math.round(qs.sc[0]/tot*100),pd=100-pc;
   const win=qs.sc[0]===qs.sc[1]?"tie":qs.sc[0]>qs.sc[1]?"corto":"duro";
-  box.innerHTML=head+`<div class="q-box glass q-res"><div class="q-num">${QU.res[li]}</div><h2>${QU[win][li]}</h2><p>${QU["t"+win][li]}</p>
-   <div class="q-bars"><div class="q-bar"><span>${QU.corto[li]}</span><div><i style="width:${pc}%"></i></div><b>${pc}%</b></div><div class="q-bar"><span>${QU.duro[li]}</span><div><i style="width:${pd}%"></i></div><b>${pd}%</b></div></div>
-   <div class="q-btns">${win==="tie"?"":`<a class="btn" href="?pagina=pelo-${win}">${QU.vedi[li]}</a>`}<button type="button" class="btn" id="qAgain">${QU.again[li]}</button></div>
-   <p class="q-note" style="margin-top:20px">${QU.note[li]}</p></div>`;
+  box.innerHTML=head+`<div class="q-box glass q-res"><div class="q-num">${QU.res}</div><h2>${QU[win]}</h2><p>${QU["t"+win]}</p>
+   <div class="q-bars"><div class="q-bar"><span>${QU.corto}</span><div><i style="width:${pc}%"></i></div><b>${pc}%</b></div><div class="q-bar"><span>${QU.duro}</span><div><i style="width:${pd}%"></i></div><b>${pd}%</b></div></div>
+   <div class="q-btns">${win==="tie"?"":`<a class="btn" href="?pagina=pelo-${win}">${QU.vedi}</a>`}<button type="button" class="btn" id="qAgain">${QU.again}</button></div>
+   <p class="q-note" style="margin-top:20px">${QU.note}</p></div>`;
   document.getElementById("qAgain").onclick=qreset;
  }
 }
 
 renderTop();  /* disegna l'archivio Top Dog */
-renderAll();  /* disegna gli allevamenti e applica la lingua scelta */
+renderAll();  /* disegna gli allevamenti */
+renderQuiz(); /* inizializza il quiz in italiano */
 </script>
 </body>
 </html>
