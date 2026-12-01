@@ -47,6 +47,16 @@ h1,h2,h3{font-family:"Playfair Display",serif;font-weight:600;color:#fff}
 .fpanel{display:none;position:absolute;right:0;top:calc(100% + 18px);width:340px;padding:18px 20px;border-radius:20px;background:rgba(30,18,12,.92);border:1px solid var(--glass-b);backdrop-filter:blur(22px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
 .fpanel.open{display:block}
 
+/* ===== menu a tendina ESPOSIZIONI ===== */
+.dd{position:relative}
+.ddb{font:inherit;font-size:12px;font-weight:500;padding:8px 12px;border-radius:100px;border:0;background:none;color:var(--tx);cursor:pointer;transition:.25s}
+.ddb::after{content:" ▾";font-size:10px}
+.ddb:hover,.ddb[aria-expanded="true"]{background:rgba(255,255,255,.1);color:#fff}
+.ddb.on{background:rgba(217,180,106,.22);color:var(--gold-l);box-shadow:inset 0 0 0 1px rgba(217,180,106,.45)}
+.fpanel.sub{left:0;right:auto;width:260px;padding:10px;top:calc(100% + 14px)}
+.fpanel.sub a{display:block;padding:10px 14px;border-radius:12px;font-size:12px;color:var(--tx)}
+.fpanel.sub a:hover{background:rgba(255,255,255,.1);color:#fff}
+
 /* ===== selettore lingua ===== */
 .lang{position:relative}
 .lang>button{font:inherit;font-size:12px;font-weight:600;letter-spacing:.5px;padding:8px 18px;border-radius:100px;cursor:pointer;color:var(--gold-l);background:transparent;border:1px solid rgba(217,180,106,.55);transition:.25s}
@@ -56,7 +66,7 @@ h1,h2,h3{font-family:"Playfair Display",serif;font-weight:600;color:#fff}
 .fpanel.lg button:hover{background:rgba(255,255,255,.1);color:#fff}
 
 .page{display:none;padding:110px 0 80px}
-body[data-p="home"] #home,body[data-p="pelo-corto"] #pelo-corto,body[data-p="pelo-duro"] #pelo-duro,body[data-p="allevamenti"] #allevamenti,body[data-p="calendario"] #calendario,body[data-p="standard-lavoro"] #standard-lavoro,body[data-p="quiz"] #quiz{display:block}
+body[data-p="home"] #home,body[data-p="pelo-corto"] #pelo-corto,body[data-p="pelo-duro"] #pelo-duro,body[data-p="allevamenti"] #allevamenti,body[data-p="calendario"] #calendario,body[data-p="top-dog"] #top-dog,body[data-p="standard-lavoro"] #standard-lavoro,body[data-p="quiz"] #quiz{display:block}
 .wrap{width:min(1120px,92%);margin:auto}
 .hero{text-align:center;padding:60px 0 40px}
 .hero h1{font-size:clamp(52px,9vw,112px);line-height:1;letter-spacing:-2px;margin:16px 0 22px}
@@ -202,6 +212,8 @@ details ul{padding-left:18px}details li{margin-bottom:4px}
 .nav-menu.active{display:flex}.menu-button{display:block}
 .nav-menu .sep{width:auto;height:1px;margin:8px 0}
 .fpanel{position:static;width:auto;margin-top:10px;box-shadow:none}
+.fpanel.sub{width:auto}
+.ddb{width:100%;text-align:left}
 }
 @media(max-width:860px){
 .razze,.scopri,.testata,.grid2,.acc,.fin,.cal-grid,.all-grid{grid-template-columns:1fr}
@@ -222,7 +234,13 @@ details ul{padding-left:18px}details li{margin-bottom:4px}
 <li><a href="?pagina=pelo-corto" data-l="pelo-corto">Bracco ungherese a pelo corto</a></li>
 <li><a href="?pagina=pelo-duro" data-l="pelo-duro">Bracco ungherese a pelo duro</a></li>
 <li><a href="?pagina=allevamenti" data-l="allevamenti">Allevamenti ENCI</a></li>
-<li><a href="?pagina=calendario" data-l="calendario">Calendario esposizioni 2027</a></li>
+<li class="dd">
+<button type="button" class="ddb" id="eb" aria-expanded="false" aria-controls="ep">ESPOSIZIONI</button>
+<div class="fpanel sub" id="ep">
+<a href="?pagina=calendario" data-l="calendario">Calendario esposizioni 2027</a>
+<a href="?pagina=top-dog" data-l="top-dog">Top Dog ENCI</a>
+</div>
+</li>
 <li><a href="?pagina=standard-lavoro" data-l="standard-lavoro">Standard di lavoro</a></li>
 <li><a href="?pagina=quiz" data-l="quiz">Quiz: quale razza?</a></li>
 <li class="sep" aria-hidden="true"></li>
@@ -331,7 +349,7 @@ details ul{padding-left:18px}details li{margin-bottom:4px}
 </div>
 </section>
 
-<!-- CALENDARIO MOSTRE E RADUNI 2027 -->
+<!-- ESPOSIZIONI > CALENDARIO MOSTRE E RADUNI 2027 -->
 <section class="page alle" id="calendario">
 <div class="wrap">
 <div class="eyebrow">A.M.V.C.I. · Appuntamenti cinofili</div>
@@ -428,6 +446,22 @@ Per motivi organizzativi dei Gruppi Cinofili organizzatori, il calendario potreb
 
 <p><strong>Informativa su riprese fotografiche e video</strong><br>
 Si avvisa che, in occasione di manifestazioni autorizzate dall’A.M.V.C.I., i partecipanti potrebbero essere oggetto di riprese e fotografie. Le immagini potranno essere pubblicate sui canali web del Club, su riviste periodiche e su materiale divulgativo in ambito cinofilo, al fine di promuovere le attività offerte dall’A.M.V.C.I. L’utilizzo dell’immagine è da considerarsi a titolo del tutto gratuito; se ne garantisce l’uso in contesti che non pregiudichino la dignità personale e il decoro dell’interessato.</p>
+</div>
+</div>
+</section>
+
+<!-- ESPOSIZIONI > TOP DOG ENCI (pagina da completare) -->
+<section class="page alle" id="top-dog">
+<div class="wrap">
+<div class="eyebrow">ESPOSIZIONI · ENCI</div>
+<h1>Top Dog ENCI</h1>
+<p class="lead">Questa sezione è in fase di realizzazione.</p>
+
+<div class="pan glass">
+<div class="eyebrow">Prossimamente</div>
+<h2>Regolamento e classifiche</h2>
+<p>Qui verranno pubblicati le informazioni, il regolamento e le classifiche del Top Dog ENCI dedicate al bracco ungherese. Per aggiornamenti consulta il sito ufficiale ENCI.</p>
+<a class="btn" href="https://www.enci.it" target="_blank" rel="noopener">Sito ENCI →</a>
 </div>
 </div>
 </section>
@@ -611,13 +645,15 @@ function costruisci(id){
 costruisci("pelo-corto");costruisci("pelo-duro");
 
 /* ========== NAVIGAZIONE ?pagina= ========== */
-const ok=["pelo-corto","pelo-duro","allevamenti","calendario","standard-lavoro","quiz"];
+const ok=["pelo-corto","pelo-duro","allevamenti","calendario","top-dog","standard-lavoro","quiz"];
 const p=new URLSearchParams(location.search).get("pagina");
 const cur=ok.includes(p)?p:"home";
 document.body.dataset.p=cur;
-const TIT={"standard-lavoro":"Standard di lavoro",calendario:"Calendario esposizioni 2027",allevamenti:"Allevamenti ENCI",quiz:"Quiz: quale razza?"};
+const TIT={"standard-lavoro":"Standard di lavoro",calendario:"Calendario esposizioni 2027","top-dog":"Top Dog ENCI",allevamenti:"Allevamenti ENCI",quiz:"Quiz: quale razza?"};
 document.title=(cur==="home"?"Spirito Magiaro":(RAZZE[cur]?RAZZE[cur].titolo:TIT[cur])+" | Spirito Magiaro");
 document.querySelector('[data-l="'+cur+'"]').classList.add("on");
+/* evidenzia la voce ESPOSIZIONI quando si è in una sua sotto-sezione */
+if(cur==="calendario"||cur==="top-dog")document.getElementById("eb").classList.add("on");
 
 /* sfondo sfocato per l'effetto glass */
 const bk=cur==="pelo-duro"?"duro":"corto";
@@ -628,44 +664,45 @@ const nm=document.getElementById("nm");
 document.getElementById("mb").onclick=()=>nm.classList.toggle("active");
 
 /* ========== ALLEVAMENTI PER REGIONE ========== */
-const REG=["Abruzzo","Basilicata","Calabria","Campania","Emilia-Romagna","Friuli-Venezia Giulia","Lazio","Liguria","Lombardia","Marche","Molise","Piemonte","Puglia","Sardegna","Sicilia","Toscana","Trentino-Alto Adige","Umbria","Valle d'Aosta","Veneto"];
+/* Ordine di visualizzazione: prima Piemonte, poi Emilia-Romagna, poi le altre in ordine alfabetico */
+const REG=["Piemonte","Emilia-Romagna","Abruzzo","Basilicata","Calabria","Campania","Friuli-Venezia Giulia","Lazio","Liguria","Lombardia","Marche","Molise","Puglia","Sardegna","Sicilia","Toscana","Trentino-Alto Adige","Umbria","Valle d'Aosta","Veneto"];
 
 /* Per aggiungere un allevamento: inserire una riga nella regione giusta.
-   Campi: affisso, proprietario, prov (provincia); facoltativi: url (pulsante "Scopri di più"), indirizzo, localita, tel, email, ultima.
+   Campi: affisso, proprietario, prov (provincia); facoltativi: url (pulsante "Scopri di più"), indirizzo, localita, tel, email, ultima (anno ultima cucciolata), img (logo).
    Per una nuova regione basta aggiungere ALLEV.corto["Nome regione"]=[...]; (o ALLEV.duro[...]). */
 const ALLEV={
  corto:{
   "Piemonte":[
-   {affisso:"Favoladisamain",proprietario:"Aldo Vercellotti",prov:"Vercelli",url:"https://www.favoladisamain.com/"},
-   /* >>> SOSTITUISCI QUESTA RIGA con la tua riga originale di Gelmini Italteam (quella con il logo base64), aggiungendo url:"https://www.facebook.com/GelminiItalteamvizsla/?locale=it_IT" <<< */
-   {affisso:"Gelmini Italteam",proprietario:"Gualtiero Gelmini",prov:"Torino",url:"https://www.facebook.com/GelminiItalteamvizsla/?locale=it_IT"}
-  ],
-  "Lombardia":[
-   {affisso:"Della Comuna",proprietario:"Alessandro Veraldi",prov:"Mantova",url:"https://www.braccoungherese.it/"},
-   {affisso:"Royal Golden Vizsla",proprietario:"Elena Luisa Pelti",prov:"Varese",url:"https://www.facebook.com/p/Royal-Golden-Vizsla-100063593407556/"},
-   {affisso:"Di San Colombano",proprietario:"Emanuele Merli",prov:"Pavia",url:"https://www.facebook.com/allevamentosancolombano/?locale=it_IT"},
-   {affisso:"Kten",proprietario:"Christian Callegher",prov:"Como"}
+   {affisso:"Favoladisamain",proprietario:"Aldo Vercellotti",prov:"Vercelli",ultima:"2023",url:"https://www.favoladisamain.com/"},
+   /* >>> Se avevi il logo (img:"data:image/...base64...") di Gelmini Italteam, riaggiungilo in questa riga <<< */
+   {affisso:"Gelmini Italteam",proprietario:"Gualtiero Gelmini",prov:"Torino",ultima:"2025",url:"https://www.facebook.com/GelminiItalteamvizsla/?locale=it_IT"}
   ],
   "Emilia-Romagna":[
-   {affisso:"Vae Victis",proprietario:"Massimiliano Carlo Silvio Scotti",prov:"Parma",url:"https://www.facebook.com/profile.php?id=100058820922142"},
-   {affisso:"Di Osteria Nuova",proprietario:"Paolo Chiodini",prov:"Bologna"}
+   {affisso:"Vae Victis",proprietario:"Massimiliano Carlo Silvio Scotti",prov:"Parma",ultima:"2026",url:"https://www.facebook.com/profile.php?id=100058820922142"},
+   {affisso:"Di Osteria Nuova",proprietario:"Paolo Chiodini",prov:"Bologna",ultima:"2026"}
+  ],
+  "Lombardia":[
+   {affisso:"Della Comuna",proprietario:"Alessandro Veraldi",prov:"Mantova",ultima:"2026",url:"https://www.braccoungherese.it/"},
+   {affisso:"Royal Golden Vizsla",proprietario:"Elena Luisa Pelti",prov:"Varese",ultima:"2026",url:"https://www.facebook.com/p/Royal-Golden-Vizsla-100063593407556/"},
+   {affisso:"Di San Colombano",proprietario:"Emanuele Merli",prov:"Pavia",ultima:"2026",url:"https://www.facebook.com/allevamentosancolombano/?locale=it_IT"},
+   {affisso:"Kten",proprietario:"Christian Callegher",prov:"Como",ultima:"2025"}
   ],
   "Toscana":[
-   {affisso:"Del Fatalbecco",proprietario:"Alessandro Poggini",prov:"Arezzo",url:"https://fatalbecco.com/"}
+   {affisso:"Del Fatalbecco",proprietario:"Alessandro Poggini",prov:"Arezzo",ultima:"2026",url:"https://fatalbecco.com/"}
   ],
   "Umbria":[
-   {affisso:"Delle Fonti Chianelle",proprietario:"Cinzia Francescangeli",prov:"Terni",url:"https://www.facebook.com/allevamentodellefontichianelle?locale=it_IT"}
+   {affisso:"Delle Fonti Chianelle",proprietario:"Cinzia Francescangeli",prov:"Terni",ultima:"2024",url:"https://www.facebook.com/allevamentodellefontichianelle?locale=it_IT"}
   ],
   "Veneto":[
-   {affisso:"Dei Vizsla",proprietario:"Gabriele Martinello",prov:"Venezia"}
+   {affisso:"Dei Vizsla",proprietario:"Gabriele Martinello",prov:"Venezia",ultima:"2023"}
   ]
  },
  duro:{
   "Lombardia":[
-   {affisso:"Touchstar",proprietario:"Francesca Scorza - Maurizio Massolo",prov:"Como",url:"https://jackrussell.it/"}
+   {affisso:"Touchstar",proprietario:"Francesca Scorza - Maurizio Massolo",prov:"Como",ultima:"2026",url:"https://jackrussell.it/"}
   ],
   "Toscana":[
-   {affisso:"Del Fatalbecco",proprietario:"Alessandro Poggini",prov:"Arezzo",url:"https://www.fatalbecco.com"}
+   {affisso:"Del Fatalbecco",proprietario:"Alessandro Poggini",prov:"Arezzo",ultima:"2026",url:"https://www.fatalbecco.com"}
   ]
  }
 };
@@ -699,6 +736,14 @@ const T={
 "Pelo corto":["Short-haired","Rövidszőrű"],"Pelo duro":["Wire-haired","Drótszőrű"],
 "Pelo Corto":["Short-haired","Rövidszőrű"],"Pelo Duro":["Wire-haired","Drótszőrű"],
 "Allevamenti ENCI":["ENCI kennels","ENCI tenyészetek"],"Calendario esposizioni 2027":["2027 show calendar","2027-es kiállítási naptár"],
+"ESPOSIZIONI":["SHOWS","KIÁLLÍTÁSOK"],
+"Top Dog ENCI":["Top Dog ENCI","Top Dog ENCI"],
+"ESPOSIZIONI · ENCI":["SHOWS · ENCI","KIÁLLÍTÁSOK · ENCI"],
+"Questa sezione è in fase di realizzazione.":["This section is under construction.","Ez a rész jelenleg készül."],
+"Prossimamente":["Coming soon","Hamarosan"],
+"Regolamento e classifiche":["Rules and rankings","Szabályzat és ranglisták"],
+"Qui verranno pubblicati le informazioni, il regolamento e le classifiche del Top Dog ENCI dedicate al bracco ungherese. Per aggiornamenti consulta il sito ufficiale ENCI.":["Information, rules and rankings of the ENCI Top Dog dedicated to the Hungarian Vizsla will be published here. For updates see the official ENCI website.","Itt fognak megjelenni az ENCI Top Dog információi, szabályzata és ranglistái a magyar vizslára vonatkozóan. A frissítésekért nézd az ENCI hivatalos weboldalát."],
+"Sito ENCI →":["ENCI website →","ENCI weboldal →"],
 "Standard di lavoro":["Working standard","Munkastandard"],
 "Ente Nazionale":["Italian","Olasz Kinológiai"],"della Cinofilia Italiana":["Kennel Club","Nemzeti Szövetség"],
 "Magyar Vizsla · Bracco ungherese":["Magyar Vizsla · Hungarian Vizsla","Magyar Vizsla"],
@@ -792,12 +837,21 @@ function applyLang(){
 
 /* pulsante lingua nel menu */
 const lb=document.getElementById("lb"),lp=document.getElementById("lp");
-lb.onclick=e=>{e.stopPropagation();const o=lp.classList.toggle("open");lb.setAttribute("aria-expanded",o)};
-document.addEventListener("click",()=>{lp.classList.remove("open");lb.setAttribute("aria-expanded","false")});
+lb.onclick=e=>{e.stopPropagation();const o=lp.classList.toggle("open");lb.setAttribute("aria-expanded",o);ep.classList.remove("open");eb.setAttribute("aria-expanded","false")};
 lp.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{
  lang=b.dataset.lang;
  try{localStorage.setItem("lang",lang)}catch(e){}
  applyLang();
+});
+
+/* menu a tendina ESPOSIZIONI */
+const eb=document.getElementById("eb"),ep=document.getElementById("ep");
+eb.onclick=e=>{e.stopPropagation();const o=ep.classList.toggle("open");eb.setAttribute("aria-expanded",o);lp.classList.remove("open");lb.setAttribute("aria-expanded","false")};
+
+/* chiude i pannelli cliccando altrove */
+document.addEventListener("click",()=>{
+ lp.classList.remove("open");lb.setAttribute("aria-expanded","false");
+ ep.classList.remove("open");eb.setAttribute("aria-expanded","false");
 });
 
 /* ========== QUIZ: QUALE RAZZA? ========== */
