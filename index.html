@@ -389,7 +389,7 @@ details ul{padding-left:18px}details li{margin-bottom:4px}
 
 <div class="cal-grid">
 <article class="cal-event glass cal-featured" style="grid-column:1/-1">
-<div class="cal-top"><span class="cal-date">28 maggio 2027</span><span class="cal-type">Evento in evidenza · World Dog Show</span></div>
+<div class="cal-top"><span class="cal-date">28 maggio 2027</span><span class="cal-type">Evento in evidenza</span></div>
 <h2 style="font-size:20px">WORLD DOG SHOW 2027</h2>
 <p class="cal-place">Tulln, Austria</p>
 <p class="cal-judge"><strong>Giudice:</strong> Miguel Ángel Martinez (Argentina)</p>
@@ -675,7 +675,7 @@ function creaGraficoStatistiche(id, valori, massimo, passo){
  const labels=anni.map((a,i)=>`<text x="${x(i)}" y="${H-22}" text-anchor="middle">${a}</text>`).join("");
  const punti=valori.map((v,i)=>`${x(i)},${y(v)}`).join(" ");
  const dots=valori.map((v,i)=>`<g><circle class="point" cx="${x(i)}" cy="${y(v)}" r="5"/><text class="value" x="${x(i)}" y="${Math.max(14,y(v)-12)}" text-anchor="middle">${v}</text></g>`).join("");
- return `<div class="stats-box glass"><div class="eyebrow">Dati ENCI</div><h2>STATISTICHE ISCRIZIONI ULTIMI 10 ANNI (ENCI)</h2><p class="stats-sub">Numero di iscrizioni per anno</p>
+ return `<div class="stats-box glass"><div class="eyebrow">Dati ENCI</div><h2>STATISTICHE ISCRIZIONI ULTIMI 10 ANNI</h2><p class="stats-sub">Numero di iscrizioni per anno</p>
  <svg class="stats-chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafico iscrizioni ENCI dal 2016 al ${anni[anni.length-1]}">
  ${griglia}<line class="axis" x1="${L}" y1="${T}" x2="${L}" y2="${T+plotH}"/><line class="axis" x1="${L}" y1="${T+plotH}" x2="${W-R}" y2="${T+plotH}"/>
  <polyline class="series" points="${punti}"/>${dots}${labels}</svg></div>`;
