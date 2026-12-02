@@ -157,13 +157,27 @@ details ul{padding-left:18px}details li{margin-bottom:4px}
 .stats-chart .series{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .stats-chart .point{fill:var(--gold-l);stroke:var(--ink);stroke-width:1.5}
 .stats-chart .value{fill:#fff;font-size:11px;font-weight:700}
-@media(max-width:600px){.stats-box{padding:18px 12px}.stats-chart text{font-size:10px}.stats-chart .value{font-size:9px}}
+@media(max-width:600px){
+ .stats-box{padding:20px 14px}
+ .stats-box h2{font-size:20px;line-height:1.25}
+ .stats-chart-scroll{width:100%;overflow-x:auto;overscroll-behavior-x:contain;padding-bottom:8px}
+ .stats-chart{width:760px;max-width:none;height:auto}
+ .stats-chart text{font-size:17px}
+ .stats-chart .value{font-size:16px}
+ .stats-chart .point{r:6}
+}
 .cal-place{font-size:12px;color:var(--tx2);margin-bottom:12px}
 .cal-judge{padding-top:10px;border-top:1px solid var(--glass-b);font-size:11px;color:var(--tx2)}
 .cal-judge strong{color:#fff;font-weight:600}
 .cal-iscrizione{margin-top:24px;padding:26px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .cal-iscrizione p{font-size:13.5px;color:var(--tx);max-width:640px;margin:0}
 .cal-iscrizione .btn{margin-top:0}
+ .enci-show-logo{display:flex;align-items:center;gap:12px;width:100%;max-width:330px;margin:0 0 4px;padding:12px 16px;border-radius:12px;background:linear-gradient(110deg,#f5e94a 0%,#d7e85b 100%);color:#25422b;box-shadow:0 5px 18px rgba(0,0,0,.2)}
+ .enci-show-logo .mark{width:46px;height:46px;flex:none;display:grid;place-items:center;border-radius:9px;background:#f49a24;color:#fff;font-size:27px}
+ .enci-show-logo strong{display:block;font-size:22px;line-height:1.1;font-weight:800;letter-spacing:-.7px}
+ .enci-show-logo small{display:block;font-size:9px;line-height:1.25;font-weight:600;margin-top:4px}
+ .cal-iscrizione{align-items:flex-start;flex-direction:column}
+ .cal-iscrizione p{max-width:100%}
 .cal-note{margin-top:24px;padding:22px 24px;font-size:12px;color:var(--tx2)}
 .cal-note p+p{margin-top:12px}
 .cal-note strong{color:var(--gold-l)}
@@ -474,6 +488,10 @@ details ul{padding-left:18px}details li{margin-bottom:4px}
 </div>
 
 <div class="cal-iscrizione glass">
+<div class="enci-show-logo" aria-label="ENCI Show, portale per le iscrizioni online alle esposizioni italiane">
+ <span class="mark" aria-hidden="true">🐕</span>
+ <span><strong>ENCI Show</strong><small>Portale per le iscrizioni Online alle esposizioni italiane</small></span>
+</div>
 <p>Vuoi partecipare a un raduno o a una mostra speciale organizzata da ENCI? Iscrivi il tuo cane dal portale ufficiale.</p>
 <a class="btn" href="https://show.enci.it/it-IT" target="_blank" rel="noopener">Iscrivi il tuo cane →</a>
 </div>
